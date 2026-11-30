@@ -27,8 +27,11 @@
     input:not([readonly]),textarea:not([readonly]),[contenteditable="true"]{caret-color:auto}
     button,input{font:inherit}button{cursor:pointer}.shell{width:min(100% - 32px,720px);margin:0 auto}
     header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:750;letter-spacing:-.04em}
-    .brand-mark{width:36px;height:36px;border-radius:12px;background:var(--blue-strong);display:grid;place-items:center;color:var(--on-accent);font-weight:800}
+    .brand{display:flex;align-items:center;flex:none;min-width:0;line-height:0}
+    .brand-logo{display:block;width:auto;height:40px}
+    .brand-logo-dark{display:none}
+    :root[data-theme="dark"] .brand-logo-light{display:none}
+    :root[data-theme="dark"] .brand-logo-dark{display:block}
     .button{border:0;border-radius:12px;padding:12px 18px;font-weight:650;transition:transform .15s,background .15s}.button:active{transform:scale(.98)}
     .button-primary{background:var(--blue-strong);color:var(--on-accent);box-shadow:0 8px 20px var(--shadow-primary)}.button-primary:hover{background:var(--blue-hover)}.button:disabled{cursor:wait;opacity:.72}.button:disabled:active{transform:none}
     .button-secondary{background:var(--surface-muted-2);color:var(--ink-soft)}.header-actions{display:flex;align-items:center;gap:8px}.button.icon-action{width:44px;height:44px;padding:0;display:inline-grid;place-items:center;border-radius:12px;flex:none}.button.icon-action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.theme-toggle .theme-icon-sun{display:none}:root[data-theme="dark"] .theme-toggle .theme-icon-moon{display:none}:root[data-theme="dark"] .theme-toggle .theme-icon-sun{display:block}.button-quiet{background:transparent;color:var(--muted);padding:10px 12px}
@@ -62,13 +65,16 @@
     .profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.profile-message{min-height:22px;margin:12px 0 0;color:var(--danger);font-size:14px}.profile-message[data-kind="success"]{color:var(--success-strong)}
     .confirm-dialog{width:min(100% - 32px,420px);padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 24px 80px var(--shadow-dialog)}
     .confirm-dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(3px)}.confirm-icon{width:46px;height:46px;margin-bottom:18px;border-radius:15px;background:var(--danger-bg);color:var(--danger);display:grid;place-items:center}.confirm-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.confirm-dialog h2{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.03em}.confirm-dialog p{margin:10px 0 24px;color:var(--muted);font-size:15px}.confirm-dialog code{font:600 13px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);background:var(--dialog-code-bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}.confirm-dialog strong{color:var(--ink);font-weight:650}.confirm-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.button-danger{background:var(--danger-strong);color:var(--on-accent)}.button-danger:hover{background:var(--danger-strong-hover)}
-    [hidden]{display:none!important}@media(max-width:520px){main{padding-top:24px}.card{padding:20px;border-radius:20px}header{height:68px}.button{padding:11px 15px}.subject-row{flex-wrap:wrap;gap:10px;padding-left:14px;padding-right:14px}.subject-row>div:first-child{flex:1 1 110px;min-width:0}.subject-bind,.subject-delete{margin-left:auto}.subject-tag{font-size:12px}}@media(max-width:359px){.settings-nav{gap:6px}.settings-tab{padding:9px 6px;font-size:15px}}
+    [hidden]{display:none!important}@media(max-width:520px){main{padding-top:24px}.card{padding:20px;border-radius:20px}header{height:68px}.brand-logo{height:34px}.button{padding:11px 15px}.subject-row{flex-wrap:wrap;gap:10px;padding-left:14px;padding-right:14px}.subject-row>div:first-child{flex:1 1 110px;min-width:0}.subject-bind,.subject-delete{margin-left:auto}.subject-tag{font-size:12px}}@media(max-width:359px){.settings-nav{gap:6px}.settings-tab{padding:9px 6px;font-size:15px}}
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
-      <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>ScanBox</span></div>
+      <div class="brand" role="img" aria-label="ScanBox">
+        <img class="brand-logo brand-logo-light" src="scanbox-logo.png" alt="" width="160" height="40" aria-hidden="true">
+        <img class="brand-logo brand-logo-dark" src="scanbox-logo-dark.png" alt="" width="160" height="40" aria-hidden="true">
+      </div>
       <div class="header-actions">
         <button id="themeToggle" class="button button-secondary icon-action theme-toggle" type="button" aria-label="Включить тёмную тему" title="Тёмная тема">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
