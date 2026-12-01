@@ -36,14 +36,14 @@
     :root[data-theme="dark"] .brand-logo-dark{display:block}
     .button{border:0;border-radius:12px;padding:12px 18px;font-weight:650;transition:transform .15s,background .15s}.button:active{transform:scale(.98)}
     .button-primary{background:var(--blue-strong);color:var(--on-accent);box-shadow:0 8px 20px var(--shadow-primary)}.button-primary:hover{background:var(--blue-hover)}.button:disabled{cursor:wait;opacity:.72}.button:disabled:active{transform:none}
-    .button-secondary{background:var(--surface-muted-2);color:var(--ink-soft)}.header-actions{display:flex;align-items:center;gap:8px}.button.icon-action{width:44px;height:44px;padding:0;display:inline-grid;place-items:center;border-radius:12px;flex:none}.button.icon-action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.theme-toggle .theme-icon-sun{display:none}:root[data-theme="dark"] .theme-toggle .theme-icon-moon{display:none}:root[data-theme="dark"] .theme-toggle .theme-icon-sun{display:block}.button-quiet{background:transparent;color:var(--muted);padding:10px 12px}
+    .button-secondary{background:var(--surface-muted-2);color:var(--ink-soft)}.header-actions{display:flex;align-items:center;gap:8px}.button.icon-action{width:44px;height:44px;padding:0;display:inline-grid;place-items:center;border-radius:12px;flex:none}.button.icon-action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.language-toggle{height:44px;min-width:56px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:12px;flex:none}.language-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.language-toggle .language-code{font-size:12px;font-weight:750;letter-spacing:.04em}.theme-toggle .theme-icon-sun{display:none}:root[data-theme="dark"] .theme-toggle .theme-icon-moon{display:none}:root[data-theme="dark"] .theme-toggle .theme-icon-sun{display:block}.button-quiet{background:transparent;color:var(--muted);padding:10px 12px}
     main{padding:32px 0 48px}.eyebrow{margin:0 0 20px;color:var(--blue);font-size:13px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
     h1{margin:0;font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.055em}
     .intro{max-width:520px;margin:16px 0 34px;color:var(--muted);font-size:17px}
     .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 18px 50px var(--shadow-card)}
     .device-row{display:flex;align-items:center;gap:14px}.device-icon{width:48px;height:48px;border-radius:16px;background:var(--blue-tint);display:grid;place-items:center;color:var(--blue);font-size:23px}
     .device-name{margin:0;font-weight:700}.device-state{display:flex;align-items:center;gap:8px;margin:2px 0 0;color:var(--muted);font-size:14px}.device-indicator{width:9px;height:9px;flex:none;border-radius:50%;background:var(--offline-dot);box-shadow:0 0 0 3px var(--offline-ring)}.device-indicator[data-online="true"]{background:var(--online-dot);box-shadow:0 0 0 3px var(--online-ring)}
-    .save-toast{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:12px 16px;border:1px solid var(--success-border);border-radius:14px;background:var(--success-bg);color:var(--success-ink);font-size:14px;font-weight:650}.save-toast span{width:22px;height:22px;flex:none;border-radius:50%;background:var(--success-icon-bg);display:grid;place-items:center;font-size:14px}
+    .save-toast{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:12px 16px;border:1px solid var(--success-border);border-radius:14px;background:var(--success-bg);color:var(--success-ink);font-size:14px;font-weight:650}.save-toast .save-toast-icon{width:22px;height:22px;flex:none;border-radius:50%;background:var(--success-icon-bg);display:grid;place-items:center;font-size:14px}
     .class-required{margin-top:22px;padding:20px;border:1px solid var(--blue-panel-border);border-radius:16px;background:var(--blue-panel)}.class-required p{margin:0 0 14px;color:var(--muted)}.class-setting{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:12px;row-gap:8px;margin:0 0 12px}.class-setting label{font-size:15px;font-weight:600;white-space:nowrap}.class-setting .class-select{min-width:0}.class-select{appearance:none;-webkit-appearance:none;padding-right:36px}.class-select:disabled{cursor:not-allowed;opacity:.7}.class-setting-message{grid-column:2;min-height:22px;margin:0;color:var(--muted);font-size:13px}.class-setting-message[data-kind="error"]{color:var(--danger)}.class-setting-message[data-kind="success"]{color:var(--success-strong)}
     .mac{margin:22px 0 20px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft)}
     .schedule-date-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 14px}.schedule-date-label{margin:0;font-size:14px;font-weight:650}.schedule-date-input{max-width:190px;padding:9px 11px;border:1px solid var(--field-border);border-radius:10px;background:var(--field-bg);color:var(--ink);font:500 14px system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -68,26 +68,30 @@
     .profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.profile-message{min-height:22px;margin:12px 0 0;color:var(--danger);font-size:14px}.profile-message[data-kind="success"]{color:var(--success-strong)}.profile-message:empty{display:none}
     .confirm-dialog{width:min(100% - 32px,420px);padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 24px 80px var(--shadow-dialog)}
     .confirm-dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(3px)}.confirm-icon{width:46px;height:46px;margin-bottom:18px;border-radius:15px;background:var(--danger-bg);color:var(--danger);display:grid;place-items:center}.confirm-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.confirm-dialog h2{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.03em}.confirm-dialog p{margin:10px 0 24px;color:var(--muted);font-size:15px}.confirm-dialog code{font:600 13px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);background:var(--dialog-code-bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}.confirm-dialog strong{color:var(--ink);font-weight:650}.confirm-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.button-danger{background:var(--danger-strong);color:var(--on-accent)}.button-danger:hover{background:var(--danger-strong-hover)}
-    [hidden]{display:none!important}@media(max-width:520px){main{padding-top:24px}.card{padding:20px;border-radius:20px}header{height:68px}.brand-logo{height:34px}.button{padding:11px 15px}.subject-row{flex-wrap:wrap;gap:10px;padding-left:14px;padding-right:14px}.subject-row>div:first-child{flex:1 1 110px;min-width:0}.subject-bind,.subject-delete{margin-left:auto}.subject-tag{font-size:12px}}@media(max-width:359px){.settings-nav{gap:6px}.settings-tab{padding:9px 6px;font-size:15px}}
+    [hidden]{display:none!important}@media(max-width:520px){main{padding-top:24px}.card{padding:20px;border-radius:20px}header{height:68px}.brand-logo{height:34px}.button{padding:11px 15px}.subject-row{flex-wrap:wrap;gap:10px;padding-left:14px;padding-right:14px}.subject-row>div:first-child{flex:1 1 110px;min-width:0}.subject-bind,.subject-delete{margin-left:auto}.subject-tag{font-size:12px}}@media(max-width:359px){.settings-nav{gap:6px}.settings-tab{padding:9px 6px;font-size:15px}.header-actions{gap:6px}.language-toggle{min-width:46px;padding:0 7px;gap:4px}.language-toggle svg{width:16px;height:16px}}
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
-      <a class="brand" href="./" aria-label="ScanBox — на главную" title="На главную">
+      <a class="brand" href="./" aria-label="ScanBox — на главную" title="На главную" data-i18n-aria-label="brand.aria" data-i18n-title="brand.title">
         <img class="brand-logo brand-logo-light" src="scanbox-logo.png" alt="" width="160" height="40" aria-hidden="true">
         <img class="brand-logo brand-logo-dark" src="scanbox-logo-dark.png" alt="" width="160" height="40" aria-hidden="true">
       </a>
       <div class="header-actions">
+        <button id="languageToggle" class="button button-secondary language-toggle" type="button" aria-label="Переключить язык интерфейса" title="Переключить язык интерфейса" data-i18n-aria-label="language.switch" data-i18n-title="language.switch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"></path></svg>
+          <span id="languageCode" class="language-code">RU</span>
+        </button>
         <button id="themeToggle" class="button button-secondary icon-action theme-toggle" type="button" aria-label="Включить тёмную тему" title="Тёмная тема">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         </button>
-        <button id="profileButton" class="button button-secondary icon-action" type="button" aria-label="Открыть настройки" title="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 1.72l-.13.9a2 2 0 0 1-1 1.4l-.87.5a2 2 0 0 1-1.73.15l-.83-.33a2 2 0 0 0-2.5.91l-.22.38a2 2 0 0 0 .5 2.58l.7.56a2 2 0 0 1 .73 1.73v1a2 2 0 0 1-.73 1.73l-.7.56a2 2 0 0 0-.5 2.58l.22.38a2 2 0 0 0 2.5.91l.83-.33a2 2 0 0 1 1.73.15l.87.5a2 2 0 0 1 1 1.4l.13.9a2 2 0 0 0 2 1.72h.44a2 2 0 0 0 2-1.72l.13-.9a2 2 0 0 1 1-1.4l.87-.5a2 2 0 0 1 1.73-.15l.83.33a2 2 0 0 0 2.5-.91l.22-.38a2 2 0 0 0-.5-2.58l-.7-.56a2 2 0 0 1-.73-1.73v-1a2 2 0 0 1 .73-1.73l.7-.56a2 2 0 0 0 .5-2.58l-.22-.38a2 2 0 0 0-2.5-.91l-.83.33a2 2 0 0 1-1.73-.15l-.87-.5a2 2 0 0 1-1-1.4l-.13-.9A2 2 0 0 0 12.22 2Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+        <button id="profileButton" class="button button-secondary icon-action" type="button" aria-label="Открыть настройки" title="Настройки" data-i18n-aria-label="header.settings.open" data-i18n-title="header.settings.title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 1.72l-.13.9a2 2 0 0 1-1 1.4l-.87.5a2 2 0 0 1-1.73.15l-.83-.33a2 2 0 0 0-2.5.91l-.22.38a2 2 0 0 0 .5 2.58l.7.56a2 2 0 0 1 .73 1.73v1a2 2 0 0 1-.73 1.73l-.7.56a2 2 0 0 0-.5 2.58l.22.38a2 2 0 0 0 2.5.91l.83-.33a2 2 0 0 1 1.73.15l.87.5a2 2 0 0 1 1 1.4l.13.9a2 2 0 0 0 2 1.72h.44a2 2 0 0 0 2-1.72l.13-.9a2 2 0 0 1 1-1.4l.87-.5a2 2 0 0 1 1.73-.15l.83.33a2 2 0 0 0 2.5-.91l.22-.38a2 2 0 0 0-.5-2.58l-.7-.56a2 2 0 0 1-.73-1.73v-1a2 2 0 0 1 .73-1.73l.7-.56a2 2 0 0 0 .5-2.58l-.22-.38a2 2 0 0 0-2.5-.91l-.83.33a2 2 0 0 1-1.73-.15l-.87-.5a2 2 0 0 1-1-1.4l-.13-.9A2 2 0 0 0 12.22 2Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
       </div>
     </header>
     <main id="homeView">
-      <p id="profileSaveToast" class="save-toast" role="status" aria-live="polite" hidden><span aria-hidden="true">✓</span>Настройки устройства сохранены.</p>
+      <p id="profileSaveToast" class="save-toast" role="status" aria-live="polite" hidden><span class="save-toast-icon" aria-hidden="true">✓</span><span data-i18n="home.settingsSaved">Настройки устройства сохранены.</span></p>
       <section class="card" aria-labelledby="deviceName">
         <div class="device-row">
           <div class="device-icon" aria-hidden="true">▦</div>
@@ -95,30 +99,30 @@
         </div>
         <div id="onlineSchedulePanel" hidden>
         <div id="classRequired" class="class-required" hidden>
-          <p>Устройство в сети. Укажите класс, чтобы показать расписание.</p>
-          <button id="chooseClassButton" class="button button-secondary" type="button">Выбрать класс</button>
+          <p data-i18n="home.classRequired">Устройство в сети. Укажите класс, чтобы показать расписание.</p>
+          <button id="chooseClassButton" class="button button-secondary" type="button" data-i18n="home.chooseClass">Выбрать класс</button>
         </div>
         <div id="classSchedulePanel" hidden>
         <div class="schedule-date-row">
-          <label class="schedule-date-label" for="scheduleDateInput">Расписание на дату</label>
-          <input id="scheduleDateInput" class="schedule-date-input" type="date" aria-label="Выберите дату расписания">
+          <label class="schedule-date-label" for="scheduleDateInput" data-i18n="home.scheduleDateLabel">Расписание на дату</label>
+          <input id="scheduleDateInput" class="schedule-date-input" type="date" aria-label="Выберите дату расписания" data-i18n-aria-label="home.scheduleDateAria">
         </div>
         <p id="scheduleDay" class="schedule-day"></p>
-        <ol id="lessonList" class="lesson-list" aria-label="Уроки на выбранную дату"></ol>
-        <p id="scheduleEmpty" class="schedule-empty" hidden>Уроки на эту дату не указаны.</p>
+        <ol id="lessonList" class="lesson-list" aria-label="Уроки на выбранную дату" data-i18n-aria-label="home.lessonListAria"></ol>
+        <p id="scheduleEmpty" class="schedule-empty" hidden data-i18n="home.noLessons">Уроки на эту дату не указаны.</p>
         <div id="weekendNotice" class="weekend-notice" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18"></path><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="m9 16 2 2 4-4"></path></svg>
-          Выходной
+          <span data-i18n="home.weekend">Выходной</span>
         </div>
         <div id="extraItems" class="extra-items" hidden>
-          <p class="extra-title">Найдено не по расписанию</p>
+          <p class="extra-title" data-i18n="home.extraTitle">Найдено не по расписанию</p>
           <ul id="extraList" class="extra-list"></ul>
         </div>
         <div id="scanSuccess" class="scan-success" role="status" aria-live="polite" hidden>
           <span class="success-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></svg></span>
-          <span>Все предметы на месте!</span>
+          <span data-i18n="home.allItemsPresent">Все предметы на месте!</span>
         </div>
-        <button id="scanButton" class="button button-primary scan-button" type="button">Сканировать</button>
+        <button id="scanButton" class="button button-primary scan-button" type="button" data-i18n="home.scan">Сканировать</button>
         <p id="scanNotice" class="notice" role="status" aria-live="polite"></p>
         </div>
         </div>
@@ -127,82 +131,82 @@
     <main id="profileView" hidden>
       <section class="card profile-card">
         <div class="settings-nav">
-          <button id="backButton" class="settings-back" type="button" aria-label="Назад на главную" title="На главную">
+          <button id="backButton" class="settings-back" type="button" aria-label="Назад на главную" title="На главную" data-i18n-aria-label="settings.backHomeAria" data-i18n-title="settings.backHomeTitle">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
           </button>
-          <div class="settings-tabs" role="tablist" aria-label="Разделы настроек">
-            <button id="profileTab" class="settings-tab" type="button" role="tab" aria-selected="true" aria-controls="profileSettingsPanel">Профиль</button>
-            <button id="subjectsTab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="subjectsPanel" tabindex="-1">Предметы</button>
+          <div class="settings-tabs" role="tablist" aria-label="Разделы настроек" data-i18n-aria-label="settings.sectionsAria">
+            <button id="profileTab" class="settings-tab" type="button" role="tab" aria-selected="true" aria-controls="profileSettingsPanel" data-i18n="settings.profileTab">Профиль</button>
+            <button id="subjectsTab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="subjectsPanel" tabindex="-1" data-i18n="settings.subjectsTab">Предметы</button>
           </div>
         </div>
         <div id="profileSettingsPanel" role="tabpanel" aria-labelledby="profileTab" tabindex="0">
-        <p class="eyebrow">Настройки устройства</p>
+        <p class="eyebrow" data-i18n="settings.deviceEyebrow">Настройки устройства</p>
         <form id="profileForm" novalidate>
           <div class="field-label-row">
-            <label for="macInput">MAC-адрес устройства</label>
-            <button id="editProfileButton" class="icon-button" type="button" aria-label="Редактировать данные" title="Редактировать">
+            <label for="macInput" data-i18n="settings.macLabel">MAC-адрес устройства</label>
+            <button id="editProfileButton" class="icon-button" type="button" aria-label="Редактировать данные" title="Редактировать" data-i18n-aria-label="settings.editAria" data-i18n-title="settings.editTitle">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg>
             </button>
           </div>
           <input id="macInput" class="field" name="mac" type="text" inputmode="text" autocomplete="off" placeholder="24:6F:28:16:7A:1C" maxlength="17" aria-describedby="macHelp" readonly>
           
-          <label class="field-label" for="tokenInput">Код сопряжения</label>
+          <label class="field-label" for="tokenInput" data-i18n="settings.pairingCode">Код сопряжения</label>
           <input id="tokenInput" class="field" name="token" type="text" inputmode="text" autocomplete="off" placeholder="12345" maxlength="5" aria-describedby="tokenHelp" readonly>
           
           <p id="profileMessage" class="profile-message" role="status" aria-live="polite"></p>
           <div class="profile-actions">
-            <button id="saveProfileButton" class="button button-primary" type="submit" hidden>Сохранить</button>
-            <button id="cancelEditButton" class="button button-secondary" type="button" hidden>Отмена</button>
-            <button id="removeMacButton" class="button button-secondary" type="button">Удалить профиль</button>
+            <button id="saveProfileButton" class="button button-primary" type="submit" hidden data-i18n="common.save">Сохранить</button>
+            <button id="cancelEditButton" class="button button-secondary" type="button" hidden data-i18n="common.cancel">Отмена</button>
+            <button id="removeMacButton" class="button button-secondary" type="button" data-i18n="settings.deleteProfile">Удалить профиль</button>
           </div>
         </form>
         <section class="settings-section" aria-labelledby="generalSettingsTitle">
-          <p id="generalSettingsTitle" class="eyebrow">Общие настройки</p>
-          <label class="field-label" for="deviceNameInput">Имя устройства</label>
+          <p id="generalSettingsTitle" class="eyebrow" data-i18n="settings.generalEyebrow">Общие настройки</p>
+          <label class="field-label" for="deviceNameInput" data-i18n="settings.deviceNameLabel">Имя устройства</label>
           <input id="deviceNameInput" class="field device-name-field" name="deviceName" type="text" autocomplete="off" placeholder="ScanBox" maxlength="40" readonly>
           <p id="deviceNameMessage" class="profile-message device-name-message" role="status" aria-live="polite">Подключите устройство, чтобы изменить имя.</p>
           <div class="profile-actions">
-            <button id="saveDeviceNameButton" class="button button-primary" type="button" disabled>Сохранить имя</button>
+            <button id="saveDeviceNameButton" class="button button-primary" type="button" disabled data-i18n="settings.saveName">Сохранить имя</button>
           </div>
         </section>
         <div class="profile-actions">
-          <button id="resetWifiButton" class="button button-secondary" type="button">Забыть Wi-Fi и настроить заново</button>
+          <button id="resetWifiButton" class="button button-secondary" type="button" data-i18n="settings.forgetWifi">Забыть Wi-Fi и настроить заново</button>
         </div>
         <p id="wifiResetMessage" class="profile-message" role="status" aria-live="polite"></p>
         </div>
         <section id="subjectsPanel" role="tabpanel" aria-labelledby="subjectsTab" tabindex="0" hidden>
-          <p class="eyebrow">Содержимое устройства</p>
+          <p class="eyebrow" data-i18n="settings.subjectsEyebrow">Содержимое устройства</p>
           <div class="class-setting">
-            <label for="deviceClassSelect">Учебный класс:</label>
+            <label for="deviceClassSelect" data-i18n="settings.classLabel">Учебный класс:</label>
             <select id="deviceClassSelect" class="field class-select" disabled>
-              <option value="">Выберите</option>
-              <option value="8А">8А</option>
-              <option value="8Б">8Б</option>
-              <option value="8В">8В</option>
+              <option value="" data-i18n="settings.classPlaceholder">Выберите</option>
+              <option value="8А" data-i18n="class.8a">8А</option>
+              <option value="8Б" data-i18n="class.8b">8Б</option>
+              <option value="8В" data-i18n="class.8c">8В</option>
             </select>
             <p id="deviceClassMessage" class="class-setting-message" role="status" aria-live="polite">Подключите устройство, чтобы выбрать класс.</p>
           </div>
-          <h2>Предметы и RFID-метки</h2>
-          <p id="subjectStatus" class="subject-status" role="status" aria-live="polite">Ожидаем данные устройства…</p>
+          <h2 data-i18n="settings.subjectsHeading">Предметы и RFID-метки</h2>
+          <p id="subjectStatus" class="subject-status" role="status" aria-live="polite" data-i18n="subjects.waiting">Ожидаем данные устройства…</p>
           <div id="addMappingPanel" class="mapping-form" hidden>
-            <p id="mappingSubjectTitle" class="mapping-title">Привязка метки</p>
-            <p class="mapping-hint">Поднесите к устройству одну метку и нажмите «Сканировать метку».</p>
+            <p id="mappingSubjectTitle" class="mapping-title" data-i18n="settings.mappingTitle">Привязка метки</p>
+            <p class="mapping-hint" data-i18n="settings.mappingHint">Поднесите к устройству одну метку и нажмите «Сканировать метку».</p>
             <div class="mapping-form-actions">
-              <button id="scanTagButton" class="button button-secondary" type="button">Сканировать метку</button>
-              <button id="cancelMappingButton" class="button button-quiet" type="button">Отмена</button>
+              <button id="scanTagButton" class="button button-secondary" type="button" data-i18n="settings.scanTag">Сканировать метку</button>
+              <button id="cancelMappingButton" class="button button-quiet" type="button" data-i18n="common.cancel">Отмена</button>
             </div>
             <p id="tagScanMessage" class="tag-scan-message" role="status" aria-live="polite"></p>
             <div id="tagCandidate" class="tag-scan-candidate" hidden>
-              <strong>Найдена одна метка</strong>
+              <strong data-i18n="settings.tagFound">Найдена одна метка</strong>
               <code id="tagCandidateValue"></code>
-              <div class="mapping-form-actions"><button id="confirmTagButton" class="button button-primary" type="button">Подтвердить привязку</button></div>
+              <div class="mapping-form-actions"><button id="confirmTagButton" class="button button-primary" type="button" data-i18n="settings.confirmMapping">Подтвердить привязку</button></div>
             </div>
           </div>
           <div id="subjectsList" class="subject-list"></div>
           <div id="subjectsEmpty" class="subjects-empty" hidden>
             <span class="subjects-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6a2 2 0 0 1 0 2.8Z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg></span>
-            <p class="subjects-empty-title">Предметов пока нет</p>
-            <p class="subjects-empty-text">Здесь появятся предметы, когда они станут доступны.</p>
+            <p class="subjects-empty-title" data-i18n="settings.subjectsEmptyTitle">Предметов пока нет</p>
+            <p class="subjects-empty-text" data-i18n="settings.subjectsEmptyText">Здесь появятся предметы, когда они станут доступны.</p>
           </div>
         </section>
       </section>
@@ -210,29 +214,29 @@
   </div>
   <dialog id="deleteConfirmDialog" class="confirm-dialog" aria-labelledby="deleteDialogTitle" aria-describedby="deleteDialogDescription">
     <div class="confirm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="m19 6-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg></div>
-    <h2 id="deleteDialogTitle">Удалить профиль?</h2>
-    <p id="deleteDialogDescription">MAC-адрес и код сопряжения будут удалены из этого браузера. Чтобы снова управлять устройством, добавьте данные заново.</p>
+    <h2 id="deleteDialogTitle" data-i18n="dialog.delete.title">Удалить профиль?</h2>
+    <p id="deleteDialogDescription" data-i18n="dialog.delete.description">MAC-адрес и код сопряжения будут удалены из этого браузера. Чтобы снова управлять устройством, добавьте данные заново.</p>
     <div class="confirm-actions">
-      <button id="cancelDeleteButton" class="button button-secondary" type="button">Отмена</button>
-      <button id="confirmDeleteButton" class="button button-danger" type="button">Удалить профиль</button>
+      <button id="cancelDeleteButton" class="button button-secondary" type="button" data-i18n="common.cancel">Отмена</button>
+      <button id="confirmDeleteButton" class="button button-danger" type="button" data-i18n="settings.deleteProfile">Удалить профиль</button>
     </div>
   </dialog>
   <dialog id="wifiResetDialog" class="confirm-dialog" aria-labelledby="wifiResetDialogTitle" aria-describedby="wifiResetDialogDescription">
     <div class="confirm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M16.3 7.7l2.1-2.1M7 16a6 6 0 1 1 10 0l-1 1v2H8v-2l-1-1ZM9 22h6"></path></svg></div>
-    <h2 id="wifiResetDialogTitle">Сбросить подключение Wi-Fi?</h2>
-    <p id="wifiResetDialogDescription">Устройство удалит сохранённые имя сети и пароль, отключится от Wi-Fi и включит точку настройки ScanBox-Setup. RFID-привязки и код сопряжения сохранятся.</p>
+    <h2 id="wifiResetDialogTitle" data-i18n="dialog.wifi.title">Сбросить подключение Wi-Fi?</h2>
+    <p id="wifiResetDialogDescription" data-i18n="dialog.wifi.description">Устройство удалит сохранённые имя сети и пароль, отключится от Wi-Fi и включит точку настройки ScanBox-Setup. RFID-привязки и код сопряжения сохранятся.</p>
     <div class="confirm-actions">
-      <button id="cancelWifiResetButton" class="button button-secondary" type="button">Отмена</button>
-      <button id="confirmWifiResetButton" class="button button-danger" type="button">Сбросить Wi-Fi</button>
+      <button id="cancelWifiResetButton" class="button button-secondary" type="button" data-i18n="common.cancel">Отмена</button>
+      <button id="confirmWifiResetButton" class="button button-danger" type="button" data-i18n="dialog.wifi.confirm">Сбросить Wi-Fi</button>
     </div>
   </dialog>
   <dialog id="tagUnbindDialog" class="confirm-dialog" aria-labelledby="tagUnbindDialogTitle" aria-describedby="tagUnbindDialogDescription">
     <div class="confirm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6a2 2 0 0 1 0 2.8Z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle><path d="m9.5 13.5 5-5M9.5 8.5l5 5"></path></svg></div>
-    <h2 id="tagUnbindDialogTitle">Отвязать метку?</h2>
-    <p id="tagUnbindDialogDescription">Метка <code id="tagUnbindTagValue"></code> будет удалена из памяти устройства. Привязка к предмету <strong id="tagUnbindSubjectName"></strong> будет снята, предмет останется в списке — метку можно будет привязать заново.</p>
+    <h2 id="tagUnbindDialogTitle" data-i18n="dialog.unbind.title">Отвязать метку?</h2>
+    <p id="tagUnbindDialogDescription"><span data-i18n="dialog.unbind.beforeTag">Метка</span> <code id="tagUnbindTagValue"></code> <span data-i18n="dialog.unbind.afterTag">будет удалена из памяти устройства. Привязка к предмету</span> <strong id="tagUnbindSubjectName"></strong> <span data-i18n="dialog.unbind.afterSubject">будет снята, предмет останется в списке — метку можно будет привязать заново.</span></p>
     <div class="confirm-actions">
-      <button id="cancelTagUnbindButton" class="button button-secondary" type="button">Отмена</button>
-      <button id="confirmTagUnbindButton" class="button button-danger" type="button">Да, отвязать</button>
+      <button id="cancelTagUnbindButton" class="button button-secondary" type="button" data-i18n="common.cancel">Отмена</button>
+      <button id="confirmTagUnbindButton" class="button button-danger" type="button" data-i18n="dialog.unbind.confirm">Да, отвязать</button>
     </div>
   </dialog>
   <script>
@@ -245,7 +249,10 @@
       const profileButton = document.getElementById('profileButton');
       const brandLink = document.querySelector('.brand');
       const themeToggle = document.getElementById('themeToggle');
+      const languageToggle = document.getElementById('languageToggle');
+      const languageCode = document.getElementById('languageCode');
       const THEME_KEY = 'scanbox.theme';
+      const LOCALE_KEY = 'scanbox.locale';
       const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
       const deviceState = document.getElementById('deviceState');
       const deviceIndicator = document.getElementById('deviceIndicator');
@@ -330,6 +337,451 @@
       let scheduleScanRunning = false;
       let lastScheduleScanTags = null;
       let liveTagScanTags = null;
+      let currentLocale = 'ru';
+
+      const TRANSLATIONS = {
+        ru: {
+          'brand.aria': 'ScanBox — на главную',
+          'brand.title': 'На главную',
+          'header.theme.toDark': 'Включить тёмную тему',
+          'header.theme.toLight': 'Включить светлую тему',
+          'header.theme.dark': 'Тёмная тема',
+          'header.theme.light': 'Светлая тема',
+          'header.settings.open': 'Открыть настройки',
+          'header.settings.title': 'Настройки',
+          'language.switch': 'Переключить на английский',
+          'home.settingsSaved': 'Настройки устройства сохранены.',
+          'home.settingsDeleted': 'Настройки устройства удалены.',
+          'home.classRequired': 'Устройство в сети. Укажите класс, чтобы показать расписание.',
+          'home.chooseClass': 'Выбрать класс',
+          'home.scheduleDateLabel': 'Расписание на дату',
+          'home.scheduleDateAria': 'Выберите дату расписания',
+          'home.lessonListAria': 'Уроки на выбранную дату',
+          'home.noLessons': 'Уроки на эту дату не указаны.',
+          'home.weekend': 'Выходной',
+          'home.extraTitle': 'Найдено не по расписанию',
+          'home.allItemsPresent': 'Все предметы на месте!',
+          'home.scan': 'Сканировать',
+          'home.scanning': 'Сканирование…',
+          'settings.backHomeAria': 'Назад на главную',
+          'settings.backHomeTitle': 'На главную',
+          'settings.sectionsAria': 'Разделы настроек',
+          'settings.profileTab': 'Профиль',
+          'settings.subjectsTab': 'Предметы',
+          'settings.deviceEyebrow': 'Настройки устройства',
+          'settings.macLabel': 'MAC-адрес устройства',
+          'settings.editAria': 'Редактировать данные',
+          'settings.editTitle': 'Редактировать',
+          'settings.pairingCode': 'Код сопряжения',
+          'common.save': 'Сохранить',
+          'common.cancel': 'Отмена',
+          'settings.deleteProfile': 'Удалить профиль',
+          'settings.generalEyebrow': 'Общие настройки',
+          'settings.deviceNameLabel': 'Имя устройства',
+          'settings.saveName': 'Сохранить имя',
+          'settings.forgetWifi': 'Забыть Wi-Fi и настроить заново',
+          'settings.subjectsEyebrow': 'Содержимое устройства',
+          'settings.classLabel': 'Учебный класс:',
+          'settings.classPlaceholder': 'Выберите',
+          'class.8a': '8А',
+          'class.8b': '8Б',
+          'class.8c': '8В',
+          'settings.subjectsHeading': 'Предметы и RFID-метки',
+          'settings.mappingTitle': 'Привязка метки',
+          'settings.mappingHint': 'Поднесите к устройству одну метку и нажмите «Сканировать метку».',
+          'settings.scanTag': 'Сканировать метку',
+          'settings.tagFound': 'Найдена одна метка',
+          'settings.confirmMapping': 'Подтвердить привязку',
+          'settings.subjectsEmptyTitle': 'Предметов пока нет',
+          'settings.subjectsEmptyText': 'Здесь появятся предметы, когда они станут доступны.',
+          'dialog.delete.title': 'Удалить профиль?',
+          'dialog.delete.description': 'MAC-адрес и код сопряжения будут удалены из этого браузера. Чтобы снова управлять устройством, добавьте данные заново.',
+          'dialog.wifi.title': 'Сбросить подключение Wi-Fi?',
+          'dialog.wifi.description': 'Устройство удалит сохранённые имя сети и пароль, отключится от Wi-Fi и включит точку настройки ScanBox-Setup. RFID-привязки и код сопряжения сохранятся.',
+          'dialog.wifi.confirm': 'Сбросить Wi-Fi',
+          'dialog.unbind.title': 'Отвязать метку?',
+          'dialog.unbind.beforeTag': 'Метка',
+          'dialog.unbind.afterTag': 'будет удалена из памяти устройства. Привязка к предмету',
+          'dialog.unbind.afterSubject': 'будет снята, предмет останется в списке — метку можно будет привязать заново.',
+          'dialog.unbind.confirm': 'Да, отвязать',
+          'deviceState.noMac': 'MAC-адрес не добавлен',
+          'deviceState.noToken': 'Добавьте код сопряжения в профиле',
+          'deviceState.connecting': 'Подключение к ScanBox API…',
+          'deviceState.apiConnected': 'Связь с API установлена, проверяем устройство…',
+          'deviceState.online': 'Устройство в сети',
+          'deviceState.offline': 'Устройство не в сети',
+          'deviceState.apiConnectFailed': 'Не удалось подключиться к API',
+          'deviceState.connectionLost': 'Связь потеряна, повторное подключение…',
+          'deviceName.offline': 'Подключите устройство, чтобы изменить имя.',
+          'deviceName.notOnline': 'Устройство не в сети. Имя не изменено.',
+          'deviceName.saving': 'Сохраняем имя в памяти устройства…',
+          'deviceName.sendFailed': 'Не удалось отправить имя устройству.',
+          'deviceName.saved': 'Имя устройства сохранено в памяти устройства.',
+          'deviceName.cleared': 'Имя устройства сброшено.',
+          'deviceName.queued': 'Команда отправлена. Ждём подтверждения от устройства…',
+          'deviceName.saveFailed': 'Не удалось сохранить имя на устройстве.',
+          'deviceName.deviceDisconnected': 'Устройство отключилось. Изменение имени не подтверждено.',
+          'deviceName.connectionLost': 'Связь потеряна. Изменение имени не подтверждено.',
+          'class.offlineChange': 'Устройство не в сети. Подключитесь, чтобы изменить класс.',
+          'class.connectToChoose': 'Подключите устройство, чтобы выбрать класс.',
+          'class.chooseToLoad': 'Выберите класс, чтобы загрузить его расписание.',
+          'class.notOnlineNotChanged': 'Устройство не в сети. Класс не изменён.',
+          'class.saving': 'Сохраняем класс в памяти устройства…',
+          'class.sendFailed': 'Не удалось отправить класс устройству.',
+          'class.saved': 'Класс сохранён в памяти устройства.',
+          'class.cleared': 'Класс удалён из настроек устройства.',
+          'class.deviceDisconnected': 'Устройство отключилось. Изменение класса не подтверждено.',
+          'class.queued': 'Команда отправлена. Ждём подтверждения от устройства…',
+          'class.saveFailed': 'Не удалось сохранить класс на устройстве.',
+          'schedule.chooseDate': 'Выберите дату расписания.',
+          'schedule.loading': 'Загружаем расписание класса…',
+          'schedule.noLessons': 'Уроки на эту дату не указаны.',
+          'schedule.subjectFallback': 'Предмет {id}',
+          'schedule.awaiting': 'Ожидает сканирования',
+          'schedule.found': 'Найдено',
+          'schedule.notFound': 'Не найдено',
+          'schedule.extraSubject': '{subject} — не входит в расписание',
+          'schedule.unknownTag': 'Неизвестная метка · {tag}',
+          'schedule.allFoundContinue': 'Все предметы найдены. Сканирование продолжается…',
+          'schedule.scanningTags': 'Сканирование идёт. Найдено меток: {count}.',
+          'schedule.finishedTags': 'Сканирование завершено. Найдено меток: {count}.',
+          'schedule.scanningSubjects': 'Сканирование идёт. Найдено предметов: {found} из {total}.',
+          'schedule.finishedSubjects': 'Сканирование завершено. Найдено предметов: {found} из {total}.',
+          'schedule.finishFailed': 'Не удалось завершить сканирование.',
+          'schedule.addMacFirst': 'Сначала добавьте MAC и код сопряжения в настройках.',
+          'schedule.noConnection': 'Нет соединения с API или устройством.',
+          'schedule.scanningNotice': 'Сканирование идёт. Найденные метки появляются сразу…',
+          'schedule.sendCommandFailed': 'Не удалось отправить команду сканирования.',
+          'schedule.deviceScanning': 'Устройство сканирует RFID-метки (до 5 секунд). Найденные метки появляются сразу…',
+          'schedule.deviceOfflineApi': 'Устройство сейчас не подключено к API.',
+          'schedule.scanQueued': 'Запрос передан устройству, ждём подтверждения…',
+          'schedule.scanReceived': 'Устройство получило запрос. Пока прошивка только записывает его в лог.',
+          'tag.unbinding': 'Отвязка метки…',
+          'tag.unbindButton': 'Отвязать',
+          'tag.unbindTitle': 'Отвязать метку',
+          'tag.unbindAria': 'Отвязать RFID-метку от предмета {subject}',
+          'tag.bindButton': 'Привязать метку',
+          'tag.bindAria': 'Привязать RFID-метку к предмету {subject}',
+          'tag.mappingTitleSubject': 'Привязка метки — {subject}',
+          'tag.bindFirst': 'Сначала нажмите «Привязать метку» напротив предмета.',
+          'tag.noApiConnection': 'Нет соединения с API. Подключите устройство и попробуйте снова.',
+          'tag.scanInstruction': 'Поднесите к устройству одну метку. Она появится сразу после обнаружения…',
+          'tag.sendCommandFailed': 'Не удалось отправить команду сканирования.',
+          'tag.detectedOne': 'Обнаружена метка · {tag}. Сканирование продолжается…',
+          'tag.detectedMany': 'Обнаружено несколько меток. Уберите лишние, сканирование продолжается…',
+          'tag.checkConfirm': 'Проверьте метку и подтвердите сохранение на устройстве.',
+          'tag.multipleRetry': 'Обнаружено несколько меток. Уберите лишние и нажмите «Сканировать метку» ещё раз.',
+          'tag.notDetected': 'Метка не обнаружена. Поднесите одну метку и повторите сканирование.',
+          'tag.noConnectionRetry': 'Нет соединения с устройством. Повторите сканирование.',
+          'tag.confirmSending': 'Отправляем подтверждение на устройство…',
+          'tag.deviceScanning': 'Устройство сканирует метку. Обнаруженная метка появится сразу…',
+          'tag.confirmQueued': 'Устройство сохраняет привязку…',
+          'tag.alreadyBoundSubject': 'Эта метка уже привязана к предмету «{subject}».',
+          'tag.alreadyBoundOther': 'Эта метка уже привязана к другому предмету.',
+          'tag.confirmFailed': 'Устройство не подтвердило привязку. Повторите сканирование.',
+          'tag.deviceOffline': 'Устройство не в сети. Попробуйте позже.',
+          'subjects.loaded': 'Предметы загружены. Ожидаем привязки с устройства…',
+          'subjects.waiting': 'Ожидаем данные устройства…',
+          'subjects.noDeviceConnection': 'Нет связи с устройством. Отвязка не отправлена.',
+          'subjects.commandSending': 'Отправляем команду на устройство…',
+          'subjects.commandSendFailed': 'Не удалось отправить команду. Метка восстановлена в списке.',
+          'subjects.unbound': 'Метка отвязана от предмета.',
+          'subjects.notUnbound': 'Устройство не отвязало метку.',
+          'subjects.unbindQueued': 'Команда отвязки передана устройству…',
+          'subjects.tagSaved': 'Метка сохранена в памяти устройства.',
+          'wifi.deviceDisconnected': 'Устройство отключилось от Wi-Fi. Подключитесь к сети ScanBox-Setup и откройте http://192.168.4.1.',
+          'wifi.queued': 'Команда отправлена. Ожидаем включения точки настройки…',
+          'wifi.reset': 'Wi-Fi сброшен. Подключитесь к сети ScanBox-Setup и откройте http://192.168.4.1.',
+          'wifi.resetFailed': 'Не удалось сбросить настройки Wi-Fi.',
+          'wifi.notOnlineNotReset': 'Устройство не в сети. Подключение Wi-Fi не сброшено.',
+          'wifi.notOnlineNotSent': 'Устройство не в сети. Команда сброса не отправлена.',
+          'wifi.sendingCommand': 'Отправляем команду устройству…',
+          'wifi.sendResetFailed': 'Не удалось отправить команду сброса Wi-Fi.',
+          'profile.enterMac': 'Введите MAC в формате 24:6F:28:16:7A:1C.',
+          'profile.enterToken': 'Введите пятизначный код сопряжения со страницы настройки устройства.',
+          'error.scan': 'Ошибка сканирования.',
+          'error.command': 'Ошибка при выполнении команды.',
+          'error.websocket': 'Ошибка WebSocket.'
+        },
+        en: {
+          'brand.aria': 'ScanBox — home',
+          'brand.title': 'Home',
+          'header.theme.toDark': 'Switch to dark theme',
+          'header.theme.toLight': 'Switch to light theme',
+          'header.theme.dark': 'Dark theme',
+          'header.theme.light': 'Light theme',
+          'header.settings.open': 'Open settings',
+          'header.settings.title': 'Settings',
+          'language.switch': 'Switch to Russian',
+          'home.settingsSaved': 'Device settings saved.',
+          'home.settingsDeleted': 'Device settings deleted.',
+          'home.classRequired': 'The device is online. Choose a class to show the schedule.',
+          'home.chooseClass': 'Choose class',
+          'home.scheduleDateLabel': 'Schedule for date',
+          'home.scheduleDateAria': 'Choose the schedule date',
+          'home.lessonListAria': 'Lessons for the selected date',
+          'home.noLessons': 'No lessons for this date.',
+          'home.weekend': 'Day off',
+          'home.extraTitle': 'Found outside the schedule',
+          'home.allItemsPresent': 'All items are here!',
+          'home.scan': 'Scan',
+          'home.scanning': 'Scanning…',
+          'settings.backHomeAria': 'Back to home',
+          'settings.backHomeTitle': 'Home',
+          'settings.sectionsAria': 'Settings sections',
+          'settings.profileTab': 'Profile',
+          'settings.subjectsTab': 'Subjects',
+          'settings.deviceEyebrow': 'Device settings',
+          'settings.macLabel': 'Device MAC address',
+          'settings.editAria': 'Edit details',
+          'settings.editTitle': 'Edit',
+          'settings.pairingCode': 'Pairing code',
+          'common.save': 'Save',
+          'common.cancel': 'Cancel',
+          'settings.deleteProfile': 'Delete profile',
+          'settings.generalEyebrow': 'General settings',
+          'settings.deviceNameLabel': 'Device name',
+          'settings.saveName': 'Save name',
+          'settings.forgetWifi': 'Forget Wi-Fi and set up again',
+          'settings.subjectsEyebrow': 'Device contents',
+          'settings.classLabel': 'Class:',
+          'settings.classPlaceholder': 'Choose',
+          'class.8a': '8A',
+          'class.8b': '8B',
+          'class.8c': '8C',
+          'settings.subjectsHeading': 'Subjects and RFID tags',
+          'settings.mappingTitle': 'Tag binding',
+          'settings.mappingHint': 'Present one tag to the device and press “Scan tag”.',
+          'settings.scanTag': 'Scan tag',
+          'settings.tagFound': 'One tag found',
+          'settings.confirmMapping': 'Confirm binding',
+          'settings.subjectsEmptyTitle': 'No subjects yet',
+          'settings.subjectsEmptyText': 'Subjects will appear here when they become available.',
+          'dialog.delete.title': 'Delete profile?',
+          'dialog.delete.description': 'The MAC address and pairing code will be removed from this browser. To control the device again, add the data anew.',
+          'dialog.wifi.title': 'Reset the Wi-Fi connection?',
+          'dialog.wifi.description': 'The device will delete the saved network name and password, disconnect from Wi-Fi, and start the ScanBox-Setup access point. RFID bindings and the pairing code will be kept.',
+          'dialog.wifi.confirm': 'Reset Wi-Fi',
+          'dialog.unbind.title': 'Unbind tag?',
+          'dialog.unbind.beforeTag': 'Tag',
+          'dialog.unbind.afterTag': 'will be removed from device memory. The binding to subject',
+          'dialog.unbind.afterSubject': 'will be cleared; the subject stays in the list, and the tag can be bound again.',
+          'dialog.unbind.confirm': 'Yes, unbind',
+          'deviceState.noMac': 'MAC address not added',
+          'deviceState.noToken': 'Add the pairing code in the profile',
+          'deviceState.connecting': 'Connecting to the ScanBox API…',
+          'deviceState.apiConnected': 'API connected, checking the device…',
+          'deviceState.online': 'Device online',
+          'deviceState.offline': 'Device offline',
+          'deviceState.apiConnectFailed': 'Could not connect to the API',
+          'deviceState.connectionLost': 'Connection lost, reconnecting…',
+          'deviceName.offline': 'Connect the device to change its name.',
+          'deviceName.notOnline': 'The device is offline. Name not changed.',
+          'deviceName.saving': 'Saving the name on the device…',
+          'deviceName.sendFailed': 'Could not send the name to the device.',
+          'deviceName.saved': 'Device name saved on the device.',
+          'deviceName.cleared': 'Device name reset.',
+          'deviceName.queued': 'Command sent. Waiting for device confirmation…',
+          'deviceName.saveFailed': 'Could not save the name on the device.',
+          'deviceName.deviceDisconnected': 'The device disconnected. The name change was not confirmed.',
+          'deviceName.connectionLost': 'Connection lost. The name change was not confirmed.',
+          'class.offlineChange': 'The device is offline. Connect it to change the class.',
+          'class.connectToChoose': 'Connect the device to choose a class.',
+          'class.chooseToLoad': 'Choose a class to load its schedule.',
+          'class.notOnlineNotChanged': 'The device is offline. Class not changed.',
+          'class.saving': 'Saving the class on the device…',
+          'class.sendFailed': 'Could not send the class to the device.',
+          'class.saved': 'Class saved on the device.',
+          'class.cleared': 'Class removed from device settings.',
+          'class.deviceDisconnected': 'The device disconnected. The class change was not confirmed.',
+          'class.queued': 'Command sent. Waiting for device confirmation…',
+          'class.saveFailed': 'Could not save the class on the device.',
+          'schedule.chooseDate': 'Choose a schedule date.',
+          'schedule.loading': 'Loading the class schedule…',
+          'schedule.noLessons': 'No lessons for this date.',
+          'schedule.subjectFallback': 'Subject {id}',
+          'schedule.awaiting': 'Awaiting scan',
+          'schedule.found': 'Found',
+          'schedule.notFound': 'Not found',
+          'schedule.extraSubject': '{subject} — not in the schedule',
+          'schedule.unknownTag': 'Unknown tag · {tag}',
+          'schedule.allFoundContinue': 'All items found. Scanning continues…',
+          'schedule.scanningTags': 'Scanning. Tags found: {count}.',
+          'schedule.finishedTags': 'Scan finished. Tags found: {count}.',
+          'schedule.scanningSubjects': 'Scanning. Items found: {found} of {total}.',
+          'schedule.finishedSubjects': 'Scan finished. Items found: {found} of {total}.',
+          'schedule.finishFailed': 'Could not finish the scan.',
+          'schedule.addMacFirst': 'First add the MAC address and pairing code in settings.',
+          'schedule.noConnection': 'No connection to the API or the device.',
+          'schedule.scanningNotice': 'Scanning. Found tags appear immediately…',
+          'schedule.sendCommandFailed': 'Could not send the scan command.',
+          'schedule.deviceScanning': 'The device is scanning RFID tags (up to 5 seconds). Found tags appear immediately…',
+          'schedule.deviceOfflineApi': 'The device is not connected to the API right now.',
+          'schedule.scanQueued': 'Request sent to the device, waiting for confirmation…',
+          'schedule.scanReceived': 'The device received the request. The firmware currently only logs it.',
+          'tag.unbinding': 'Unbinding tag…',
+          'tag.unbindButton': 'Unbind',
+          'tag.unbindTitle': 'Unbind tag',
+          'tag.unbindAria': 'Unbind the RFID tag from subject {subject}',
+          'tag.bindButton': 'Bind tag',
+          'tag.bindAria': 'Bind an RFID tag to subject {subject}',
+          'tag.mappingTitleSubject': 'Tag binding — {subject}',
+          'tag.bindFirst': 'First press “Bind tag” next to a subject.',
+          'tag.noApiConnection': 'No connection to the API. Connect the device and try again.',
+          'tag.scanInstruction': 'Present one tag to the device. It will appear as soon as it is detected…',
+          'tag.sendCommandFailed': 'Could not send the scan command.',
+          'tag.detectedOne': 'Tag detected · {tag}. Scanning continues…',
+          'tag.detectedMany': 'Multiple tags detected. Remove the extra ones; scanning continues…',
+          'tag.checkConfirm': 'Check the tag and confirm saving on the device.',
+          'tag.multipleRetry': 'Multiple tags detected. Remove the extra ones and press “Scan tag” again.',
+          'tag.notDetected': 'Tag not detected. Present one tag and scan again.',
+          'tag.noConnectionRetry': 'No connection to the device. Scan again.',
+          'tag.confirmSending': 'Sending confirmation to the device…',
+          'tag.deviceScanning': 'The device is scanning a tag. The found tag will appear immediately…',
+          'tag.confirmQueued': 'The device is saving the binding…',
+          'tag.alreadyBoundSubject': 'This tag is already bound to subject “{subject}”.',
+          'tag.alreadyBoundOther': 'This tag is already bound to another subject.',
+          'tag.confirmFailed': 'The device did not confirm the binding. Scan again.',
+          'tag.deviceOffline': 'The device is offline. Try again later.',
+          'subjects.loaded': 'Subjects loaded. Waiting for bindings from the device…',
+          'subjects.waiting': 'Waiting for device data…',
+          'subjects.noDeviceConnection': 'No connection to the device. Unbind not sent.',
+          'subjects.commandSending': 'Sending command to the device…',
+          'subjects.commandSendFailed': 'Could not send the command. The tag was restored in the list.',
+          'subjects.unbound': 'Tag unbound from the subject.',
+          'subjects.notUnbound': 'The device did not unbind the tag.',
+          'subjects.unbindQueued': 'Unbind command sent to the device…',
+          'subjects.tagSaved': 'Tag saved on the device.',
+          'wifi.deviceDisconnected': 'The device disconnected from Wi-Fi. Connect to the ScanBox-Setup network and open http://192.168.4.1.',
+          'wifi.queued': 'Command sent. Waiting for the setup access point…',
+          'wifi.reset': 'Wi-Fi reset. Connect to the ScanBox-Setup network and open http://192.168.4.1.',
+          'wifi.resetFailed': 'Could not reset the Wi-Fi settings.',
+          'wifi.notOnlineNotReset': 'The device is offline. Wi-Fi was not reset.',
+          'wifi.notOnlineNotSent': 'The device is offline. Reset command not sent.',
+          'wifi.sendingCommand': 'Sending command to the device…',
+          'wifi.sendResetFailed': 'Could not send the Wi-Fi reset command.',
+          'profile.enterMac': 'Enter the MAC address in the format 24:6F:28:16:7A:1C.',
+          'profile.enterToken': 'Enter the five-digit pairing code from the device setup page.',
+          'error.scan': 'Scan error.',
+          'error.command': 'Command execution error.',
+          'error.websocket': 'WebSocket error.'
+        }
+      };
+
+      function t(key, values) {
+        const text = TRANSLATIONS[currentLocale]?.[key] ?? TRANSLATIONS.ru[key] ?? key;
+        if (!values) return text;
+        return Object.entries(values).reduce(
+          (result, [name, value]) => result.replaceAll('{' + name + '}', String(value)),
+          text
+        );
+      }
+
+      const SERVER_MESSAGES_EN = {
+        'Выберите класс 8А, 8Б или 8В.': 'Choose class 8A, 8B, or 8C.',
+        'Для RFID-команды требуется корректный subjectId.': 'A valid subjectId is required for the RFID command.',
+        'Для подтверждения требуется корректный EPC метки.': 'A valid tag EPC is required for confirmation.',
+        'Слишком много неверных кодов. Попробуйте ещё раз через 5 минут.': 'Too many incorrect codes. Try again in 5 minutes.',
+        'Код сопряжения не подходит к этому устройству.': 'The pairing code does not match this device.',
+        'Invalid JSON message.': 'Invalid JSON message.',
+        'Unsupported command.': 'Unsupported command.',
+        'Введите имя устройства.': 'Enter the device name.',
+        'Имя устройства должно быть не длиннее 40 символов.': 'The device name must be at most 40 characters.',
+        'Сканирование уже выполняется.': 'Scanning is already in progress.',
+        'Предмет не выбран.': 'No subject selected.',
+        'Не удалось удалить сохранённые данные Wi-Fi.': 'Could not clear the saved Wi-Fi data.',
+        'Не удалось сохранить класс в памяти устройства.': 'Could not save the class on the device.',
+        'Проверьте имя устройства: до 40 символов, без переносов строк.': 'Check the device name: up to 40 characters, no line breaks.',
+        'Не удалось сохранить имя в памяти устройства.': 'Could not save the name on the device.'
+      };
+
+      function serverMessage(message, fallbackKey) {
+        const text = message && typeof message.message === 'string' ? message.message : '';
+        if (text.length) {
+          if (currentLocale === 'ru') return text;
+          return SERVER_MESSAGES_EN[text] ?? t(fallbackKey);
+        }
+        return t(fallbackKey);
+      }
+
+      function classDisplayName(className) {
+        if (className === '8А') return t('class.8a');
+        if (className === '8Б') return t('class.8b');
+        if (className === '8В') return t('class.8c');
+        return className;
+      }
+
+      function applyStaticTranslations() {
+        for (const element of document.querySelectorAll('[data-i18n]')) {
+          element.textContent = t(element.dataset.i18n);
+        }
+        for (const element of document.querySelectorAll('[data-i18n-aria-label]')) {
+          element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel));
+        }
+        for (const element of document.querySelectorAll('[data-i18n-title]')) {
+          element.title = t(element.dataset.i18nTitle);
+        }
+      }
+
+      function updateThemeLabels() {
+        const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+        themeToggle.setAttribute('aria-label', nextTheme === 'dark' ? t('header.theme.toDark') : t('header.theme.toLight'));
+        themeToggle.setAttribute('title', nextTheme === 'dark' ? t('header.theme.dark') : t('header.theme.light'));
+      }
+
+      function refreshLocalizedTexts() {
+        const scanTags = lastScheduleScanTags;
+        if (!getMac()) setDeviceState(t('deviceState.noMac'));
+        else if (!getToken()) setDeviceState(t('deviceState.noToken'));
+        else if (deviceOnline) setDeviceState(t('deviceState.online'), true);
+        else setDeviceState(t('deviceState.offline'));
+        deviceNameMessage.dataset.kind = '';
+        updateDeviceNameVisibility();
+        if (deviceNamePending) {
+          deviceNameMessage.dataset.kind = '';
+          deviceNameMessage.textContent = t('deviceName.saving');
+        }
+        updateDeviceClassVisibility();
+        if (deviceClassPending) {
+          deviceClassMessage.dataset.kind = '';
+          deviceClassMessage.textContent = t('class.saving');
+        }
+        if (scheduleScanRunning) {
+          scanButton.innerHTML = '<span class="button-spinner" aria-hidden="true"></span>' + t('home.scanning');
+        } else {
+          scanButton.textContent = t('home.scan');
+        }
+        profileMessage.textContent = '';
+        wifiResetMessage.textContent = '';
+        if (wifiResetPending) wifiResetMessage.textContent = t('wifi.sendingCommand');
+        subjectStatus.dataset.kind = '';
+        subjectStatus.textContent = subjectsLoaded ? '' : t('subjects.waiting');
+        tagScanMessage.dataset.kind = '';
+        tagScanMessage.textContent = pendingTagCandidate ? t('tag.checkConfirm') : '';
+        scanNotice.dataset.kind = '';
+        scanNotice.textContent = '';
+        if (scheduleScanRunning && !scanTags) scanNotice.textContent = t('schedule.scanningNotice');
+        renderSubjectMappings();
+        renderSelectedSchedule();
+        if (scanTags) {
+          lastScheduleScanTags = scanTags;
+          renderScheduleScanResults(scanTags);
+        }
+      }
+
+      function applyLocale(locale, persist) {
+        currentLocale = locale === 'en' ? 'en' : 'ru';
+        document.documentElement.lang = currentLocale;
+        if (persist) {
+          try { localStorage.setItem(LOCALE_KEY, currentLocale); } catch {}
+        }
+        applyStaticTranslations();
+        languageCode.textContent = currentLocale.toUpperCase();
+        languageToggle.setAttribute('aria-label', t('language.switch'));
+        languageToggle.title = t('language.switch');
+        updateThemeLabels();
+        refreshLocalizedTexts();
+      }
 
       function normalizeMac(value) {
         const normalized = value.trim().replace(/-/g, ':').toUpperCase();
@@ -370,8 +822,8 @@
         const token = getToken();
         macInput.value = mac || '';
         tokenInput.value = token || '';
-        if (!mac) setDeviceState('MAC-адрес не добавлен');
-        else if (!token) setDeviceState('Добавьте код сопряжения в профиле');
+        if (!mac) setDeviceState(t('deviceState.noMac'));
+        else if (!token) setDeviceState(t('deviceState.noToken'));
         updateDeviceNameVisibility();
       }
 
@@ -415,7 +867,7 @@
       function setDeviceState(text, online = false) {
         deviceState.textContent = text;
         deviceIndicator.dataset.online = String(online);
-        deviceIndicator.setAttribute('aria-label', online ? 'Устройство в сети' : 'Устройство не в сети');
+        deviceIndicator.setAttribute('aria-label', online ? t('deviceState.online') : t('deviceState.offline'));
         if (deviceOnline !== online) {
           deviceOnline = online;
           updateDeviceClassVisibility();
@@ -435,7 +887,7 @@
           || deviceNameInput.value.trim() === deviceNameValue;
         if (!deviceOnline) {
           deviceNameMessage.dataset.kind = '';
-          deviceNameMessage.textContent = 'Подключите устройство, чтобы изменить имя.';
+          deviceNameMessage.textContent = t('deviceName.offline');
         } else if (!deviceNamePending && deviceNameMessage.dataset.kind !== 'success') {
           deviceNameMessage.dataset.kind = '';
           deviceNameMessage.textContent = '';
@@ -447,14 +899,14 @@
         if (name === deviceNameValue) return;
         if (!deviceOnline || !activeSocket || activeSocket.readyState !== WebSocket.OPEN) {
           deviceNameMessage.dataset.kind = 'error';
-          deviceNameMessage.textContent = 'Устройство не в сети. Имя не изменено.';
+          deviceNameMessage.textContent = t('deviceName.notOnline');
           return;
         }
 
         deviceNamePending = true;
         updateDeviceNameVisibility();
         deviceNameMessage.dataset.kind = '';
-        deviceNameMessage.textContent = 'Сохраняем имя в памяти устройства…';
+        deviceNameMessage.textContent = t('deviceName.saving');
         try {
           activeSocket.send(JSON.stringify({ type: 'setDeviceName', name }));
         } catch {
@@ -462,7 +914,7 @@
           deviceNameInput.value = deviceNameValue;
           updateDeviceNameVisibility();
           deviceNameMessage.dataset.kind = 'error';
-          deviceNameMessage.textContent = 'Не удалось отправить имя устройству.';
+          deviceNameMessage.textContent = t('deviceName.sendFailed');
         }
       }
 
@@ -474,8 +926,8 @@
         if (message.updated) {
           deviceNameMessage.dataset.kind = 'success';
           deviceNameMessage.textContent = deviceNameValue
-            ? 'Имя устройства сохранено в памяти устройства.'
-            : 'Имя устройства сброшено.';
+            ? t('deviceName.saved')
+            : t('deviceName.cleared');
         }
       }
 
@@ -488,10 +940,10 @@
         deviceClassMessage.dataset.kind = '';
         if (!deviceOnline) {
           deviceClassMessage.textContent = deviceClassName
-            ? 'Устройство не в сети. Подключитесь, чтобы изменить класс.'
-            : 'Подключите устройство, чтобы выбрать класс.';
+            ? t('class.offlineChange')
+            : t('class.connectToChoose');
         } else if (!deviceClassName) {
-          deviceClassMessage.textContent = 'Выберите класс, чтобы загрузить его расписание.';
+          deviceClassMessage.textContent = t('class.chooseToLoad');
         }
       }
 
@@ -501,21 +953,21 @@
         if (!deviceOnline || !activeSocket || activeSocket.readyState !== WebSocket.OPEN) {
           updateDeviceClassVisibility();
           deviceClassMessage.dataset.kind = 'error';
-          deviceClassMessage.textContent = 'Устройство не в сети. Класс не изменён.';
+          deviceClassMessage.textContent = t('class.notOnlineNotChanged');
           return;
         }
 
         deviceClassPending = true;
         deviceClassSelect.disabled = true;
         deviceClassMessage.dataset.kind = '';
-        deviceClassMessage.textContent = 'Сохраняем класс в памяти устройства…';
+        deviceClassMessage.textContent = t('class.saving');
         try {
           activeSocket.send(JSON.stringify({ type: 'setClass', className }));
         } catch {
           deviceClassPending = false;
           updateDeviceClassVisibility();
           deviceClassMessage.dataset.kind = 'error';
-          deviceClassMessage.textContent = 'Не удалось отправить класс устройству.';
+          deviceClassMessage.textContent = t('class.sendFailed');
         }
       }
 
@@ -528,8 +980,8 @@
         if (message.updated) {
           deviceClassMessage.dataset.kind = 'success';
           deviceClassMessage.textContent = deviceClassName
-            ? 'Класс сохранён в памяти устройства.'
-            : 'Класс удалён из настроек устройства.';
+            ? t('class.saved')
+            : t('class.cleared');
         } else if (deviceClassName) {
           deviceClassMessage.dataset.kind = '';
           deviceClassMessage.textContent = '';
@@ -548,7 +1000,7 @@
         scheduleDateInput.disabled = false;
         scanButton.disabled = false;
         scanButton.removeAttribute('aria-busy');
-        scanButton.textContent = 'Сканировать';
+        scanButton.textContent = t('home.scan');
       }
 
       function renderSelectedSchedule() {
@@ -564,7 +1016,7 @@
         if (!deviceOnline || !deviceClassName) return;
 
         if (!scheduleDateInput.value) {
-          scheduleEmpty.textContent = 'Выберите дату расписания.';
+          scheduleEmpty.textContent = t('schedule.chooseDate');
           scheduleEmpty.hidden = false;
           return;
         }
@@ -572,12 +1024,12 @@
         const [year, month, day] = scheduleDateInput.value.split('-').map(Number);
         const selectedDate = new Date(year, month - 1, day);
         const weekday = selectedDate.getDay();
-        const readableDate = selectedDate.toLocaleDateString('ru-RU', {
+        const readableDate = selectedDate.toLocaleDateString(currentLocale === 'ru' ? 'ru-RU' : 'en-US', {
           weekday: 'long',
           day: 'numeric',
           month: 'long'
         });
-        scheduleDay.textContent = readableDate.charAt(0).toUpperCase() + readableDate.slice(1) + ' · ' + deviceClassName;
+        scheduleDay.textContent = readableDate.charAt(0).toUpperCase() + readableDate.slice(1) + ' · ' + classDisplayName(deviceClassName);
 
         if (weekday === 0 || weekday === 6) {
           weekendNotice.hidden = false;
@@ -585,7 +1037,7 @@
         }
 
         if (!classSchedule) {
-          scheduleEmpty.textContent = 'Загружаем расписание класса…';
+          scheduleEmpty.textContent = t('schedule.loading');
           scheduleEmpty.hidden = false;
           return;
         }
@@ -593,7 +1045,7 @@
         const daySchedule = classSchedule.days?.find(item => Number(item.dayOfWeek) === weekday);
         currentLessons = daySchedule?.lessons || [];
         if (currentLessons.length === 0) {
-          scheduleEmpty.textContent = 'Уроки на эту дату не указаны.';
+          scheduleEmpty.textContent = t('schedule.noLessons');
           scheduleEmpty.hidden = false;
           return;
         }
@@ -610,11 +1062,11 @@
           const name = document.createElement('span');
           name.className = 'lesson-name';
           const subject = schoolSubjects.find(item => Number(item.id) === Number(lesson.subjectId));
-          name.textContent = subject?.name || 'Предмет ' + lesson.subjectId;
+          name.textContent = subject?.name || t('schedule.subjectFallback', { id: lesson.subjectId });
 
           const result = document.createElement('span');
           result.className = 'lesson-result';
-          result.textContent = 'Ожидает сканирования';
+          result.textContent = t('schedule.awaiting');
 
           row.append(number, name, result);
           lessonList.append(row);
@@ -642,7 +1094,7 @@
         for (const row of lessonList.querySelectorAll('.lesson-row')) {
           const detected = detectedSubjectIds.has(Number(row.dataset.subjectId));
           row.classList.toggle('lesson-detected', detected);
-          row.querySelector('.lesson-result').textContent = detected ? 'Найдено' : 'Не найдено';
+          row.querySelector('.lesson-result').textContent = detected ? t('schedule.found') : t('schedule.notFound');
         }
 
         extraList.replaceChildren();
@@ -651,9 +1103,11 @@
           row.className = 'extra-row';
           if (item.subjectId) {
             const subject = schoolSubjects.find(entry => Number(entry.id) === item.subjectId);
-            row.textContent = (subject?.name || 'Предмет ' + item.subjectId) + ' — не входит в расписание';
+            row.textContent = t('schedule.extraSubject', {
+              subject: subject?.name || t('schedule.subjectFallback', { id: item.subjectId })
+            });
           } else {
-            row.textContent = 'Неизвестная метка · ' + formatRfidTag(item.tag);
+            row.textContent = t('schedule.unknownTag', { tag: formatRfidTag(item.tag) });
           }
           extraList.append(row);
         }
@@ -665,16 +1119,18 @@
         if (allFound) {
           scanNotice.dataset.kind = 'success';
           scanNotice.textContent = scheduleScanRunning
-            ? 'Все предметы найдены. Сканирование продолжается…'
+            ? t('schedule.allFoundContinue')
             : '';
         } else if (expectedSubjectIds.size === 0) {
           scanNotice.dataset.kind = '';
-          scanNotice.textContent = (scheduleScanRunning ? 'Сканирование идёт. ' : 'Сканирование завершено. ')
-            + 'Найдено меток: ' + tags.size + '.';
+          scanNotice.textContent = scheduleScanRunning
+            ? t('schedule.scanningTags', { count: tags.size })
+            : t('schedule.finishedTags', { count: tags.size });
         } else {
           scanNotice.dataset.kind = '';
-          scanNotice.textContent = (scheduleScanRunning ? 'Сканирование идёт. ' : '')
-            + 'Найдено предметов: ' + detectedSubjectIds.size + ' из ' + expectedSubjectIds.size + '.';
+          scanNotice.textContent = scheduleScanRunning
+            ? t('schedule.scanningSubjects', { found: detectedSubjectIds.size, total: expectedSubjectIds.size })
+            : t('schedule.finishedSubjects', { found: detectedSubjectIds.size, total: expectedSubjectIds.size });
         }
       }
 
@@ -682,7 +1138,7 @@
         resetScheduleScanControls();
         if (!message.success || !Array.isArray(message.tags)) {
           scanNotice.dataset.kind = 'error';
-          scanNotice.textContent = message.message || 'Не удалось завершить сканирование.';
+          scanNotice.textContent = serverMessage(message, 'schedule.finishFailed');
           return;
         }
         lastScheduleScanTags = new Set(message.tags
@@ -706,13 +1162,13 @@
         scanNotice.dataset.kind = '';
         if (!getMac() || !getToken()) {
           scanNotice.dataset.kind = 'error';
-          scanNotice.textContent = 'Сначала добавьте MAC и код сопряжения в настройках.';
+          scanNotice.textContent = t('schedule.addMacFirst');
           showProfile();
           return;
         }
         if (!activeSocket || activeSocket.readyState !== WebSocket.OPEN) {
           scanNotice.dataset.kind = 'error';
-          scanNotice.textContent = 'Нет соединения с API или устройством.';
+          scanNotice.textContent = t('schedule.noConnection');
           connectWebSocket();
           return;
         }
@@ -720,7 +1176,7 @@
         scheduleScanRunning = true;
         scanButton.disabled = true;
         scanButton.setAttribute('aria-busy', 'true');
-        scanButton.innerHTML = '<span class="button-spinner" aria-hidden="true"></span>Сканирование…';
+        scanButton.innerHTML = '<span class="button-spinner" aria-hidden="true"></span>' + t('home.scanning');
         scheduleDateInput.disabled = true;
         scanSuccess.hidden = true;
         extraItems.hidden = true;
@@ -728,15 +1184,15 @@
         lastScheduleScanTags = null;
         for (const row of lessonList.querySelectorAll('.lesson-row')) {
           row.classList.remove('lesson-detected');
-          row.querySelector('.lesson-result').textContent = 'Ожидает сканирования';
+          row.querySelector('.lesson-result').textContent = t('schedule.awaiting');
         }
-        scanNotice.textContent = 'Сканирование идёт. Найденные метки появляются сразу…';
+        scanNotice.textContent = t('schedule.scanningNotice');
         try {
           activeSocket.send(JSON.stringify({ type: 'scanSchedule' }));
         } catch {
           resetScheduleScanControls();
           scanNotice.dataset.kind = 'error';
-          scanNotice.textContent = 'Не удалось отправить команду сканирования.';
+          scanNotice.textContent = t('schedule.sendCommandFailed');
         }
       }
 
@@ -763,7 +1219,7 @@
           if (pending || mapping) {
             const tag = document.createElement('p');
             tag.className = 'subject-tag';
-            tag.textContent = pending ? 'Отвязка метки…' : formatRfidTag(mapping.rfidTag);
+            tag.textContent = pending ? t('tag.unbinding') : formatRfidTag(mapping.rfidTag);
             details.append(tag);
           }
           row.append(details);
@@ -772,23 +1228,24 @@
             const removeButton = document.createElement('button');
             removeButton.type = 'button';
             removeButton.className = 'subject-delete';
-            removeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="m19 6-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg><span>Отвязать</span>';
-            removeButton.title = 'Отвязать метку';
-            removeButton.setAttribute('aria-label', 'Отвязать RFID-метку от предмета ' + subject.name);
+            removeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="m19 6-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg><span></span>';
+            removeButton.querySelector('span').textContent = t('tag.unbindButton');
+            removeButton.title = t('tag.unbindTitle');
+            removeButton.setAttribute('aria-label', t('tag.unbindAria', { subject: subject.name }));
             removeButton.addEventListener('click', () => openTagUnbindDialog(subjectId));
             row.append(removeButton);
           } else if (!pending) {
             const bindButton = document.createElement('button');
             bindButton.type = 'button';
             bindButton.className = 'subject-bind';
-            bindButton.textContent = 'Привязать метку';
-            bindButton.setAttribute('aria-label', 'Привязать RFID-метку к предмету ' + subject.name);
+            bindButton.textContent = t('tag.bindButton');
+            bindButton.setAttribute('aria-label', t('tag.bindAria', { subject: subject.name }));
             bindButton.addEventListener('click', () => openMappingForSubject(subjectId));
             row.append(bindButton);
           }
           entry.append(row);
           if (isBinding) {
-            mappingSubjectTitle.textContent = 'Привязка метки — ' + subject.name;
+            mappingSubjectTitle.textContent = t('tag.mappingTitleSubject', { subject: subject.name });
             entry.append(addMappingPanel);
           }
           subjectsList.append(entry);
@@ -811,11 +1268,11 @@
       function requestTagScan() {
         const subjectId = activeMappingSubjectId;
         if (!subjectId) {
-          tagScanMessage.textContent = 'Сначала нажмите «Привязать метку» напротив предмета.';
+          tagScanMessage.textContent = t('tag.bindFirst');
           return;
         }
         if (!activeSocket || activeSocket.readyState !== WebSocket.OPEN) {
-          tagScanMessage.textContent = 'Нет соединения с API. Подключите устройство и попробуйте снова.';
+          tagScanMessage.textContent = t('tag.noApiConnection');
           return;
         }
 
@@ -824,14 +1281,14 @@
         liveTagScanTags = new Set();
         tagCandidate.hidden = true;
         scanTagButton.disabled = true;
-        tagScanMessage.textContent = 'Поднесите к устройству одну метку. Она появится сразу после обнаружения…';
+        tagScanMessage.textContent = t('tag.scanInstruction');
         try {
           activeSocket.send(JSON.stringify({ type: 'scanTag', subjectId }));
         } catch {
           pendingTagScanSubjectId = 0;
           liveTagScanTags = null;
           scanTagButton.disabled = false;
-          tagScanMessage.textContent = 'Не удалось отправить команду сканирования.';
+          tagScanMessage.textContent = t('tag.sendCommandFailed');
         }
       }
 
@@ -844,8 +1301,8 @@
         if (liveTagScanTags.has(tag)) return;
         liveTagScanTags.add(tag);
         tagScanMessage.textContent = liveTagScanTags.size === 1
-          ? 'Обнаружена метка · ' + formatRfidTag(tag) + '. Сканирование продолжается…'
-          : 'Обнаружено несколько меток. Уберите лишние, сканирование продолжается…';
+          ? t('tag.detectedOne', { tag: formatRfidTag(tag) })
+          : t('tag.detectedMany');
       }
 
       function handleTagScanResult(message) {
@@ -858,24 +1315,21 @@
           pendingTagCandidate = { subjectId: Number(message.subjectId), rfidTag: message.rfidTag };
           tagCandidateValue.textContent = formatRfidTag(message.rfidTag);
           tagCandidate.hidden = false;
-          tagScanMessage.textContent = 'Проверьте метку и подтвердите сохранение на устройстве.';
+          tagScanMessage.textContent = t('tag.checkConfirm');
         } else {
           tagCandidate.hidden = true;
           const count = Number(message.tagCount) || 0;
-          tagScanMessage.textContent = message.message
-            || (count > 1
-              ? 'Обнаружено несколько меток. Уберите лишние и нажмите «Сканировать метку» ещё раз.'
-              : 'Метка не обнаружена. Поднесите одну метку и повторите сканирование.');
+          tagScanMessage.textContent = serverMessage(message, count > 1 ? 'tag.multipleRetry' : 'tag.notDetected');
         }
       }
 
       function confirmTagMapping() {
         if (!pendingTagCandidate || !activeSocket || activeSocket.readyState !== WebSocket.OPEN) {
-          tagScanMessage.textContent = 'Нет соединения с устройством. Повторите сканирование.';
+          tagScanMessage.textContent = t('tag.noConnectionRetry');
           return;
         }
         confirmTagButton.disabled = true;
-        tagScanMessage.textContent = 'Отправляем подтверждение на устройство…';
+        tagScanMessage.textContent = t('tag.confirmSending');
         activeSocket.send(JSON.stringify({
           type: 'confirmTagMapping',
           subjectId: pendingTagCandidate.subjectId,
@@ -920,7 +1374,7 @@
         if (!mapping) return;
         if (!activeSocket || activeSocket.readyState !== WebSocket.OPEN) {
           subjectStatus.dataset.kind = 'error';
-          subjectStatus.textContent = 'Нет связи с устройством. Отвязка не отправлена.';
+          subjectStatus.textContent = t('subjects.noDeviceConnection');
           return;
         }
 
@@ -928,7 +1382,7 @@
         tagMappings.delete(subjectId);
         renderSubjectMappings();
         subjectStatus.dataset.kind = '';
-        subjectStatus.textContent = 'Отправляем команду на устройство…';
+        subjectStatus.textContent = t('subjects.commandSending');
         try {
           activeSocket.send(JSON.stringify({ type: 'deleteTagMapping', subjectId }));
         } catch {
@@ -936,7 +1390,7 @@
           pendingMappingDeletes.delete(subjectId);
           renderSubjectMappings();
           subjectStatus.dataset.kind = 'error';
-          subjectStatus.textContent = 'Не удалось отправить команду. Метка восстановлена в списке.';
+          subjectStatus.textContent = t('subjects.commandSendFailed');
         }
       }
 
@@ -947,11 +1401,11 @@
         if (message.success) {
           tagMappings.delete(subjectId);
           subjectStatus.dataset.kind = 'success';
-          subjectStatus.textContent = 'Метка отвязана от предмета.';
+          subjectStatus.textContent = t('subjects.unbound');
         } else {
           if (previous) tagMappings.set(subjectId, previous);
           subjectStatus.dataset.kind = 'error';
-          subjectStatus.textContent = message.message || 'Устройство не отвязало метку.';
+          subjectStatus.textContent = serverMessage(message, 'subjects.notUnbound');
         }
         renderSubjectMappings();
       }
@@ -990,75 +1444,75 @@
 
         closeSocket();
         socketTarget = target;
-        setDeviceState('Подключение к ScanBox API…');
+        setDeviceState(t('deviceState.connecting'));
         const url = API_WS_URL + '?role=web&mac=' + encodeURIComponent(mac) + '&token=' + encodeURIComponent(token);
         const socket = new WebSocket(url);
         activeSocket = socket;
 
         socket.addEventListener('open', () => {
-          if (activeSocket === socket) setDeviceState('Связь с API установлена, проверяем устройство…');
+          if (activeSocket === socket) setDeviceState(t('deviceState.apiConnected'));
         });
         socket.addEventListener('message', (event) => {
           if (activeSocket !== socket) return;
           let message;
           try { message = JSON.parse(event.data); } catch { return; }
           if (message.type === 'deviceStatus') {
-            setDeviceState(message.online ? 'Устройство в сети' : 'Устройство не в сети', message.online === true);
+            setDeviceState(t(message.online ? 'deviceState.online' : 'deviceState.offline'), message.online === true);
             if (!message.online && deviceClassPending) {
               deviceClassPending = false;
               updateDeviceClassVisibility();
               deviceClassMessage.dataset.kind = 'error';
-              deviceClassMessage.textContent = 'Устройство отключилось. Изменение класса не подтверждено.';
+              deviceClassMessage.textContent = t('class.deviceDisconnected');
             }
             if (!message.online && deviceNamePending) {
               deviceNamePending = false;
               deviceNameInput.value = deviceNameValue;
               updateDeviceNameVisibility();
               deviceNameMessage.dataset.kind = 'error';
-              deviceNameMessage.textContent = 'Устройство отключилось. Изменение имени не подтверждено.';
+              deviceNameMessage.textContent = t('deviceName.deviceDisconnected');
             }
             if (!message.online && wifiResetPending) {
               wifiResetPending = false;
               resetWifiButton.disabled = false;
               wifiResetMessage.dataset.kind = 'success';
-              wifiResetMessage.textContent = 'Устройство отключилось от Wi-Fi. Подключитесь к сети ScanBox-Setup и откройте http://192.168.4.1.';
+              wifiResetMessage.textContent = t('wifi.deviceDisconnected');
             }
           } else if (message.type === 'deviceClass') {
             handleDeviceClass(message);
           } else if (message.type === 'deviceClassQueued') {
             deviceClassPending = true;
             deviceClassSelect.disabled = true;
-            deviceClassMessage.textContent = 'Команда отправлена. Ждём подтверждения от устройства…';
+            deviceClassMessage.textContent = t('class.queued');
           } else if (message.type === 'deviceClassUpdateFailed') {
             deviceClassPending = false;
             updateDeviceClassVisibility();
             deviceClassMessage.dataset.kind = 'error';
-            deviceClassMessage.textContent = message.message || 'Не удалось сохранить класс на устройстве.';
+            deviceClassMessage.textContent = serverMessage(message, 'class.saveFailed');
           } else if (message.type === 'deviceName') {
             handleDeviceName(message);
           } else if (message.type === 'deviceNameQueued') {
             deviceNamePending = true;
             updateDeviceNameVisibility();
             deviceNameMessage.dataset.kind = '';
-            deviceNameMessage.textContent = 'Команда отправлена. Ждём подтверждения от устройства…';
+            deviceNameMessage.textContent = t('deviceName.queued');
           } else if (message.type === 'deviceNameUpdateFailed') {
             deviceNamePending = false;
             deviceNameInput.value = deviceNameValue;
             updateDeviceNameVisibility();
             deviceNameMessage.dataset.kind = 'error';
-            deviceNameMessage.textContent = message.message || 'Не удалось сохранить имя на устройстве.';
+            deviceNameMessage.textContent = serverMessage(message, 'deviceName.saveFailed');
           } else if (message.type === 'subjects') {
             schoolSubjects = Array.isArray(message.subjects) ? message.subjects : [];
             subjectsLoaded = true;
             renderSubjectMappings();
             renderSelectedSchedule();
             subjectStatus.dataset.kind = '';
-            subjectStatus.textContent = schoolSubjects.length ? 'Предметы загружены. Ожидаем привязки с устройства…' : '';
+            subjectStatus.textContent = schoolSubjects.length ? t('subjects.loaded') : '';
           } else if (message.type === 'classSchedule') {
             classSchedule = message.schedule || null;
             renderSelectedSchedule();
           } else if (message.type === 'scheduleScanQueued') {
-            scanNotice.textContent = 'Устройство сканирует RFID-метки (до 5 секунд). Найденные метки появляются сразу…';
+            scanNotice.textContent = t('schedule.deviceScanning');
           } else if (message.type === 'scheduleScanTag') {
             handleScheduleScanTag(message);
           } else if (message.type === 'scheduleScanResult') {
@@ -1066,13 +1520,13 @@
           } else if (message.type === 'tagMappings') {
             applyTagMappings(message);
           } else if (message.type === 'tagScanQueued') {
-            tagScanMessage.textContent = 'Устройство сканирует метку. Обнаруженная метка появится сразу…';
+            tagScanMessage.textContent = t('tag.deviceScanning');
           } else if (message.type === 'tagScanTag') {
             handleTagScanTag(message);
           } else if (message.type === 'tagScanResult') {
             handleTagScanResult(message);
           } else if (message.type === 'tagMappingConfirmQueued') {
-            tagScanMessage.textContent = 'Устройство сохраняет привязку…';
+            tagScanMessage.textContent = t('tag.confirmQueued');
           } else if (message.type === 'tagMappingSaved') {
             confirmTagButton.disabled = false;
             if (message.success) {
@@ -1082,108 +1536,108 @@
               addMappingPanel.hidden = true;
               renderSubjectMappings();
               subjectStatus.dataset.kind = 'success';
-              subjectStatus.textContent = 'Метка сохранена в памяти устройства.';
+              subjectStatus.textContent = t('subjects.tagSaved');
             } else {
               if (message.reason === 'tagAlreadyBound') {
                 const existingSubject = schoolSubjects.find(item => Number(item.id) === Number(message.existingSubjectId));
                 tagScanMessage.dataset.kind = 'error';
                 tagScanMessage.textContent = existingSubject
-                  ? 'Эта метка уже привязана к предмету «' + existingSubject.name + '».'
-                  : 'Эта метка уже привязана к другому предмету.';
+                  ? t('tag.alreadyBoundSubject', { subject: existingSubject.name })
+                  : t('tag.alreadyBoundOther');
               } else {
                 tagScanMessage.dataset.kind = 'error';
-                tagScanMessage.textContent = 'Устройство не подтвердило привязку. Повторите сканирование.';
+                tagScanMessage.textContent = t('tag.confirmFailed');
               }
             }
           } else if (message.type === 'wifiResetQueued') {
             wifiResetPending = true;
             resetWifiButton.disabled = true;
             wifiResetMessage.dataset.kind = '';
-            wifiResetMessage.textContent = 'Команда отправлена. Ожидаем включения точки настройки…';
+            wifiResetMessage.textContent = t('wifi.queued');
           } else if (message.type === 'wifiResetStarted') {
             wifiResetPending = false;
             resetWifiButton.disabled = false;
             wifiResetMessage.dataset.kind = 'success';
-            wifiResetMessage.textContent = 'Wi-Fi сброшен. Подключитесь к сети ScanBox-Setup и откройте http://192.168.4.1.';
+            wifiResetMessage.textContent = t('wifi.reset');
           } else if (message.type === 'wifiResetFailed') {
             wifiResetPending = false;
             resetWifiButton.disabled = false;
             wifiResetMessage.dataset.kind = 'error';
-            wifiResetMessage.textContent = message.message || 'Не удалось сбросить настройки Wi-Fi.';
+            wifiResetMessage.textContent = serverMessage(message, 'wifi.resetFailed');
           } else if (message.type === 'tagMappingDeleteQueued') {
             subjectStatus.dataset.kind = '';
-            subjectStatus.textContent = 'Команда отвязки передана устройству…';
+            subjectStatus.textContent = t('subjects.unbindQueued');
           } else if (message.type === 'tagMappingDeleted') {
             handleTagMappingDeleted(message);
           } else if (message.type === 'scanQueued') {
             scanNotice.dataset.kind = 'success';
-            scanNotice.textContent = 'Запрос передан устройству, ждём подтверждения…';
+            scanNotice.textContent = t('schedule.scanQueued');
           } else if (message.type === 'scanReceived') {
             scanNotice.dataset.kind = 'success';
-            scanNotice.textContent = 'Устройство получило запрос. Пока прошивка только записывает его в лог.';
+            scanNotice.textContent = t('schedule.scanReceived');
           } else if (message.type === 'deviceOffline') {
             if (wifiResetPending) {
               wifiResetPending = false;
               resetWifiButton.disabled = false;
               wifiResetMessage.dataset.kind = 'error';
-              wifiResetMessage.textContent = 'Устройство не в сети. Подключение Wi-Fi не сброшено.';
+              wifiResetMessage.textContent = t('wifi.notOnlineNotReset');
             }
             if (scheduleScanRunning) resetScheduleScanControls();
-            if (pendingTagScanSubjectId) tagScanMessage.textContent = 'Устройство не в сети. Попробуйте позже.';
+            if (pendingTagScanSubjectId) tagScanMessage.textContent = t('tag.deviceOffline');
             pendingTagScanSubjectId = 0;
             liveTagScanTags = null;
             scanTagButton.disabled = false;
-            setDeviceState('Устройство не в сети');
+            setDeviceState(t('deviceState.offline'));
             restorePendingMappingDeletes();
             scanNotice.dataset.kind = 'error';
-            scanNotice.textContent = 'Устройство сейчас не подключено к API.';
+            scanNotice.textContent = t('schedule.deviceOfflineApi');
           } else if (message.type === 'error') {
             if (deviceClassPending) {
               deviceClassPending = false;
               updateDeviceClassVisibility();
               deviceClassMessage.dataset.kind = 'error';
-              deviceClassMessage.textContent = message.message || 'Не удалось отправить класс устройству.';
+              deviceClassMessage.textContent = serverMessage(message, 'class.sendFailed');
             }
             if (deviceNamePending) {
               deviceNamePending = false;
               deviceNameInput.value = deviceNameValue;
               updateDeviceNameVisibility();
               deviceNameMessage.dataset.kind = 'error';
-              deviceNameMessage.textContent = message.message || 'Не удалось отправить имя устройству.';
+              deviceNameMessage.textContent = serverMessage(message, 'deviceName.sendFailed');
             }
             if (wifiResetPending) {
               wifiResetPending = false;
               resetWifiButton.disabled = false;
               wifiResetMessage.dataset.kind = 'error';
-              wifiResetMessage.textContent = message.message || 'Не удалось отправить команду сброса Wi-Fi.';
+              wifiResetMessage.textContent = serverMessage(message, 'wifi.sendResetFailed');
             }
             if (scheduleScanRunning) resetScheduleScanControls();
             confirmTagButton.disabled = false;
-            if (pendingTagScanSubjectId) tagScanMessage.textContent = message.message || 'Ошибка сканирования.';
+            if (pendingTagScanSubjectId) tagScanMessage.textContent = serverMessage(message, 'error.scan');
             pendingTagScanSubjectId = 0;
             liveTagScanTags = null;
             scanTagButton.disabled = false;
             if (pendingMappingDeletes.size) restorePendingMappingDeletes();
             subjectStatus.dataset.kind = 'error';
-            subjectStatus.textContent = message.message || 'Ошибка при выполнении команды.';
+            subjectStatus.textContent = serverMessage(message, 'error.command');
             scanNotice.dataset.kind = 'error';
-            scanNotice.textContent = message.message || 'Ошибка WebSocket.';
+            scanNotice.textContent = serverMessage(message, 'error.websocket');
           }
         });
         socket.addEventListener('error', () => {
-          if (activeSocket === socket) setDeviceState('Не удалось подключиться к API');
+          if (activeSocket === socket) setDeviceState(t('deviceState.apiConnectFailed'));
         });
         socket.addEventListener('close', () => {
           if (activeSocket !== socket) return;
           activeSocket = null;
           restorePendingMappingDeletes();
-          setDeviceState('Связь потеряна, повторное подключение…');
+          setDeviceState(t('deviceState.connectionLost'));
           if (deviceNamePending) {
             deviceNamePending = false;
             deviceNameInput.value = deviceNameValue;
             updateDeviceNameVisibility();
             deviceNameMessage.dataset.kind = 'error';
-            deviceNameMessage.textContent = 'Связь потеряна. Изменение имени не подтверждено.';
+            deviceNameMessage.textContent = t('deviceName.connectionLost');
           }
           reconnectTimer = setTimeout(connectWebSocket, 5000);
         });
@@ -1278,12 +1732,12 @@
         const normalizedMac = normalizeMac(macInput.value);
         const normalizedToken = normalizeToken(tokenInput.value);
         if (!normalizedMac) {
-          profileMessage.textContent = 'Введите MAC в формате 24:6F:28:16:7A:1C.';
+          profileMessage.textContent = t('profile.enterMac');
           macInput.focus();
           return;
         }
         if (!normalizedToken) {
-          profileMessage.textContent = 'Введите пятизначный код сопряжения со страницы настройки устройства.';
+          profileMessage.textContent = t('profile.enterToken');
           tokenInput.focus();
           return;
         }
@@ -1305,19 +1759,19 @@
         wifiResetDialog.close();
         if (!activeSocket || activeSocket.readyState !== WebSocket.OPEN) {
           wifiResetMessage.dataset.kind = 'error';
-          wifiResetMessage.textContent = 'Устройство не в сети. Команда сброса не отправлена.';
+          wifiResetMessage.textContent = t('wifi.notOnlineNotSent');
           return;
         }
         wifiResetPending = true;
         confirmWifiResetButton.disabled = true;
         wifiResetMessage.dataset.kind = '';
-        wifiResetMessage.textContent = 'Отправляем команду устройству…';
+        wifiResetMessage.textContent = t('wifi.sendingCommand');
         try {
           activeSocket.send(JSON.stringify({ type: 'resetWifi' }));
         } catch {
           wifiResetPending = false;
           wifiResetMessage.dataset.kind = 'error';
-          wifiResetMessage.textContent = 'Не удалось отправить команду сброса Wi-Fi.';
+          wifiResetMessage.textContent = t('wifi.sendResetFailed');
         } finally {
           confirmWifiResetButton.disabled = false;
         }
@@ -1328,7 +1782,7 @@
         localStorage.removeItem(MAC_KEY);
         localStorage.removeItem(TOKEN_KEY);
         scanNotice.dataset.kind = '';
-        scanNotice.textContent = 'Настройки устройства удалены.';
+        scanNotice.textContent = t('home.settingsDeleted');
         render();
         editSnapshot = { mac: '', token: '' };
         setEditMode(true);
@@ -1355,9 +1809,7 @@
         document.documentElement.dataset.theme = theme;
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.content = theme === 'dark' ? '#0f1420' : '#f5f7fb';
-        const nextTheme = theme === 'dark' ? 'light' : 'dark';
-        themeToggle.setAttribute('aria-label', nextTheme === 'dark' ? 'Включить тёмную тему' : 'Включить светлую тему');
-        themeToggle.setAttribute('title', nextTheme === 'dark' ? 'Тёмная тема' : 'Светлая тема');
+        updateThemeLabels();
         if (persist) {
           try { localStorage.setItem(THEME_KEY, theme); } catch {}
         }
@@ -1365,6 +1817,10 @@
 
       themeToggle.addEventListener('click', () => {
         applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+      });
+
+      languageToggle.addEventListener('click', () => {
+        applyLocale(currentLocale === 'ru' ? 'en' : 'ru', true);
       });
 
       function handleSystemThemeChange(event) {
@@ -1377,6 +1833,12 @@
       if (themeMedia.addEventListener) themeMedia.addEventListener('change', handleSystemThemeChange);
       else if (themeMedia.addListener) themeMedia.addListener(handleSystemThemeChange);
 
+      let savedLocale = null;
+      try { savedLocale = localStorage.getItem(LOCALE_KEY); } catch {}
+      const initialLocale = savedLocale === 'ru' || savedLocale === 'en'
+        ? savedLocale
+        : ((navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en');
+      applyLocale(initialLocale, false);
       applyTheme(currentTheme(), false);
 
       scheduleDateInput.value = localDateKey();
