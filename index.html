@@ -68,15 +68,15 @@
     .profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.profile-message{min-height:22px;margin:12px 0 0;color:var(--danger);font-size:14px}.profile-message[data-kind="success"]{color:var(--success-strong)}.profile-message:empty{display:none}
     .confirm-dialog{width:min(100% - 32px,420px);padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 24px 80px var(--shadow-dialog)}
     .confirm-dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(3px)}.confirm-icon{width:46px;height:46px;margin-bottom:18px;border-radius:15px;background:var(--danger-bg);color:var(--danger);display:grid;place-items:center}.confirm-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.confirm-dialog h2{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.03em}.confirm-dialog p{margin:10px 0 24px;color:var(--muted);font-size:15px}.confirm-dialog code{font:600 13px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);background:var(--dialog-code-bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}.confirm-dialog strong{color:var(--ink);font-weight:650}.confirm-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.button-danger{background:var(--danger-strong);color:var(--on-accent)}.button-danger:hover{background:var(--danger-strong-hover)}
-    [hidden]{display:none!important}@media(max-width:520px){main{padding-top:24px}.card{padding:20px;border-radius:20px}header{height:68px}.brand-logo{height:34px}.button{padding:11px 15px}.subject-row{flex-wrap:wrap;gap:10px;padding-left:14px;padding-right:14px}.subject-row>div:first-child{flex:1 1 110px;min-width:0}.subject-bind,.subject-delete{margin-left:auto}.subject-tag{font-size:12px}}@media(max-width:359px){.settings-nav{gap:6px}.settings-tab{padding:9px 6px;font-size:15px}.header-actions{gap:6px}.language-toggle{min-width:46px;padding:0 7px;gap:4px}.language-toggle svg{width:16px;height:16px}}
+    [hidden]{display:none!important}@media(max-width:520px){main{padding-top:24px}.card{padding:20px;border-radius:20px}header{height:68px}.brand-logo{height:34px}.button{padding:11px 15px}.subject-row{flex-wrap:wrap;gap:10px;padding-left:14px;padding-right:14px}.subject-row>div:first-child{flex:1 1 110px;min-width:0}.subject-bind,.subject-delete{margin-left:auto}.subject-tag{font-size:12px}}@media(max-width:359px){.settings-nav{gap:6px}.settings-tab{padding:9px 6px;font-size:15px}.header-actions{gap:6px}.language-toggle{min-width:46px;padding:0 7px;gap:4px}.language-toggle svg{width:16px;height:16px}.brand-logo{height:32px}}
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
       <a class="brand" href="./" aria-label="ScanBox — на главную" title="На главную" data-i18n-aria-label="brand.aria" data-i18n-title="brand.title">
-        <img class="brand-logo brand-logo-light" src="scanbox-logo.png" alt="" width="160" height="40" aria-hidden="true">
-        <img class="brand-logo brand-logo-dark" src="scanbox-logo-dark.png" alt="" width="160" height="40" aria-hidden="true">
+        <img class="brand-logo brand-logo-light" src="scanbox-logo.png" alt="" width="174" height="40" aria-hidden="true">
+        <img class="brand-logo brand-logo-dark" src="scanbox-logo-dark.png" alt="" width="174" height="40" aria-hidden="true">
       </a>
       <div class="header-actions">
         <button id="languageToggle" class="button button-secondary language-toggle" type="button" aria-label="Переключить язык интерфейса" title="Переключить язык интерфейса" data-i18n-aria-label="language.switch" data-i18n-title="language.switch">
@@ -711,6 +711,11 @@
         return className;
       }
 
+      function subjectDisplayName(subject) {
+        if (!subject) return '';
+        return subject.names?.[currentLocale] || subject.name || '';
+      }
+
       function applyStaticTranslations() {
         for (const element of document.querySelectorAll('[data-i18n]')) {
           element.textContent = t(element.dataset.i18n);
@@ -766,6 +771,10 @@
         if (scanTags) {
           lastScheduleScanTags = scanTags;
           renderScheduleScanResults(scanTags);
+        }
+        if (tagUnbindDialog.open && pendingUnbindSubjectId) {
+          const subject = schoolSubjects.find(item => Number(item.id) === pendingUnbindSubjectId);
+          tagUnbindSubjectName.textContent = subjectDisplayName(subject) || '—';
         }
       }
 
@@ -1062,7 +1071,7 @@
           const name = document.createElement('span');
           name.className = 'lesson-name';
           const subject = schoolSubjects.find(item => Number(item.id) === Number(lesson.subjectId));
-          name.textContent = subject?.name || t('schedule.subjectFallback', { id: lesson.subjectId });
+          name.textContent = subjectDisplayName(subject) || t('schedule.subjectFallback', { id: lesson.subjectId });
 
           const result = document.createElement('span');
           result.className = 'lesson-result';
@@ -1104,7 +1113,7 @@
           if (item.subjectId) {
             const subject = schoolSubjects.find(entry => Number(entry.id) === item.subjectId);
             row.textContent = t('schedule.extraSubject', {
-              subject: subject?.name || t('schedule.subjectFallback', { id: item.subjectId })
+              subject: subjectDisplayName(subject) || t('schedule.subjectFallback', { id: item.subjectId })
             });
           } else {
             row.textContent = t('schedule.unknownTag', { tag: formatRfidTag(item.tag) });
@@ -1214,7 +1223,7 @@
           const details = document.createElement('div');
           const name = document.createElement('p');
           name.className = 'subject-name';
-          name.textContent = subject.name;
+          name.textContent = subjectDisplayName(subject);
           details.append(name);
           if (pending || mapping) {
             const tag = document.createElement('p');
@@ -1231,7 +1240,7 @@
             removeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="m19 6-1 14H6L5 6"></path><path d="M10 11v5M14 11v5"></path></svg><span></span>';
             removeButton.querySelector('span').textContent = t('tag.unbindButton');
             removeButton.title = t('tag.unbindTitle');
-            removeButton.setAttribute('aria-label', t('tag.unbindAria', { subject: subject.name }));
+            removeButton.setAttribute('aria-label', t('tag.unbindAria', { subject: subjectDisplayName(subject) }));
             removeButton.addEventListener('click', () => openTagUnbindDialog(subjectId));
             row.append(removeButton);
           } else if (!pending) {
@@ -1239,13 +1248,13 @@
             bindButton.type = 'button';
             bindButton.className = 'subject-bind';
             bindButton.textContent = t('tag.bindButton');
-            bindButton.setAttribute('aria-label', t('tag.bindAria', { subject: subject.name }));
+            bindButton.setAttribute('aria-label', t('tag.bindAria', { subject: subjectDisplayName(subject) }));
             bindButton.addEventListener('click', () => openMappingForSubject(subjectId));
             row.append(bindButton);
           }
           entry.append(row);
           if (isBinding) {
-            mappingSubjectTitle.textContent = t('tag.mappingTitleSubject', { subject: subject.name });
+            mappingSubjectTitle.textContent = t('tag.mappingTitleSubject', { subject: subjectDisplayName(subject) });
             entry.append(addMappingPanel);
           }
           subjectsList.append(entry);
@@ -1365,7 +1374,7 @@
         const subject = schoolSubjects.find(item => Number(item.id) === subjectId);
         pendingUnbindSubjectId = subjectId;
         tagUnbindTagValue.textContent = formatRfidTag(mapping.rfidTag);
-        tagUnbindSubjectName.textContent = subject ? subject.name : '—';
+        tagUnbindSubjectName.textContent = subjectDisplayName(subject) || '—';
         tagUnbindDialog.showModal();
       }
 
@@ -1542,7 +1551,7 @@
                 const existingSubject = schoolSubjects.find(item => Number(item.id) === Number(message.existingSubjectId));
                 tagScanMessage.dataset.kind = 'error';
                 tagScanMessage.textContent = existingSubject
-                  ? t('tag.alreadyBoundSubject', { subject: existingSubject.name })
+                  ? t('tag.alreadyBoundSubject', { subject: subjectDisplayName(existingSubject) })
                   : t('tag.alreadyBoundOther');
               } else {
                 tagScanMessage.dataset.kind = 'error';
