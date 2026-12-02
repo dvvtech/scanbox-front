@@ -108,6 +108,8 @@
           <input id="scheduleDateInput" class="schedule-date-input" type="date" aria-label="Выберите дату расписания" data-i18n-aria-label="home.scheduleDateAria">
         </div>
         <p id="scheduleDay" class="schedule-day"></p>
+        <button id="scanButton" class="button button-primary scan-button" type="button" data-i18n="home.scan">Сканировать</button>
+        <p id="scanNotice" class="notice" role="status" aria-live="polite"></p>
         <ol id="lessonList" class="lesson-list" aria-label="Уроки на выбранную дату" data-i18n-aria-label="home.lessonListAria"></ol>
         <p id="scheduleEmpty" class="schedule-empty" hidden data-i18n="home.noLessons">Уроки на эту дату не указаны.</p>
         <div id="weekendNotice" class="weekend-notice" hidden>
@@ -122,8 +124,6 @@
           <span class="success-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></svg></span>
           <span data-i18n="home.allItemsPresent">Все предметы на месте!</span>
         </div>
-        <button id="scanButton" class="button button-primary scan-button" type="button" data-i18n="home.scan">Сканировать</button>
-        <p id="scanNotice" class="notice" role="status" aria-live="polite"></p>
         </div>
         </div>
       </section>
