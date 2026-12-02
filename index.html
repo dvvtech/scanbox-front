@@ -52,7 +52,7 @@
     .scan-success{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:14px 16px;border:1px solid var(--success-border);border-radius:14px;background:var(--success-bg);color:var(--success-ink);font-weight:700}.success-icon{width:34px;height:34px;flex:none;border-radius:50%;background:var(--success-icon-bg);display:grid;place-items:center}.success-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
     .extra-items{margin:18px 0;padding:15px;border:1px solid var(--warning-border);border-radius:14px;background:var(--warning-bg)}.extra-title{margin:0 0 10px;color:var(--warning-ink);font-size:14px;font-weight:700}.extra-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}.extra-row{padding:10px 12px;border-radius:10px;background:var(--warning-row-bg);color:var(--warning-row-ink);font-size:13px}.schedule-empty{margin:0 0 18px;color:var(--muted);font-size:14px}
     .mac-label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.mac-value{font:600 15px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.035em;overflow-wrap:anywhere}
-    .scan-button{width:100%;min-height:54px;margin-bottom:14px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}.button-spinner{width:17px;height:17px;flex:none;border:2px solid var(--spinner-track);border-top-color:var(--spinner-head);border-radius:50%;animation:scan-spin .7s linear infinite}@keyframes scan-spin{to{transform:rotate(360deg)}}.notice{min-height:24px;margin:14px 2px 12px;color:var(--muted);font-size:14px}.notice:empty{min-height:0;margin:0}
+    .scan-button{position:relative;width:100%;min-height:54px;margin-bottom:14px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}.button-spinner{width:17px;height:17px;flex:none;border:2px solid var(--spinner-track);border-top-color:var(--spinner-head);border-radius:50%;animation:scan-spin .7s linear infinite}@keyframes scan-spin{to{transform:rotate(360deg)}}.scan-countdown{position:absolute;right:14px;top:50%;transform:translateY(-50%);min-width:42px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;font-weight:750;line-height:1.2;letter-spacing:.02em;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}.notice{min-height:24px;margin:14px 2px 12px;color:var(--muted);font-size:14px}.notice:empty{min-height:0;margin:0}
     .notice[data-kind="error"]{color:var(--danger)}.notice[data-kind="success"]{color:var(--success-strong)}.hint{margin:24px 4px 0;color:var(--muted);font-size:13px}
     .profile-card{max-width:560px;margin-inline:auto}
     .settings-section{margin-top:24px}.settings-section .field-label{margin-top:0}.device-name-field{font-family:inherit;letter-spacing:0}.profile-message.device-name-message{color:var(--muted)}.device-name-message[data-kind="error"]{color:var(--danger)}.device-name-message[data-kind="success"]{color:var(--success-strong)}
@@ -68,7 +68,7 @@
     .profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.profile-message{min-height:22px;margin:12px 0 0;color:var(--danger);font-size:14px}.profile-message[data-kind="success"]{color:var(--success-strong)}.profile-message:empty{display:none}
     .confirm-dialog{width:min(100% - 32px,420px);padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:0 24px 80px var(--shadow-dialog)}
     .confirm-dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(3px)}.confirm-icon{width:46px;height:46px;margin-bottom:18px;border-radius:15px;background:var(--danger-bg);color:var(--danger);display:grid;place-items:center}.confirm-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.confirm-dialog h2{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.03em}.confirm-dialog p{margin:10px 0 24px;color:var(--muted);font-size:15px}.confirm-dialog code{font:600 13px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);background:var(--dialog-code-bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}.confirm-dialog strong{color:var(--ink);font-weight:650}.confirm-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.button-danger{background:var(--danger-strong);color:var(--on-accent)}.button-danger:hover{background:var(--danger-strong-hover)}
-    [hidden]{display:none!important}@media(max-width:520px){main{padding-top:24px}.card{padding:20px;border-radius:20px}header{height:68px}.brand-logo{height:34px}.button{padding:11px 15px}.subject-row{flex-wrap:wrap;gap:10px;padding-left:14px;padding-right:14px}.subject-row>div:first-child{flex:1 1 110px;min-width:0}.subject-bind,.subject-delete{margin-left:auto}.subject-tag{font-size:12px}}@media(max-width:500px){.language-toggle{height:40px;min-width:48px;padding:0 8px;gap:4px;border-radius:10px}.language-toggle svg{width:16px;height:16px}.language-toggle .language-code{font-size:11px}}@media(max-width:359px){.settings-nav{gap:6px}.settings-tab{padding:9px 6px;font-size:15px}.header-actions{gap:6px}.language-toggle{min-width:46px;padding:0 7px;gap:4px}.language-toggle svg{width:16px;height:16px}.brand-logo{height:32px}}
+    [hidden]{display:none!important}@media(max-width:520px){main{padding-top:24px}.card{padding:20px;border-radius:20px}header{height:68px}.brand-logo{height:34px}.button{padding:11px 15px}.subject-row{flex-wrap:wrap;gap:10px;padding-left:14px;padding-right:14px}.subject-row>div:first-child{flex:1 1 110px;min-width:0}.subject-bind,.subject-delete{margin-left:auto}.subject-tag{font-size:12px}}@media(max-width:500px){.language-toggle{height:40px;min-width:48px;padding:0 8px;gap:4px;border-radius:10px}.language-toggle svg{width:16px;height:16px}.language-toggle .language-code{font-size:11px}}@media(max-width:359px){.settings-nav{gap:6px}.settings-tab{padding:9px 6px;font-size:15px}.header-actions{gap:6px}.language-toggle{min-width:46px;padding:0 7px;gap:4px}.language-toggle svg{width:16px;height:16px}.scan-button{font-size:16px}.scan-countdown{right:10px;min-width:36px;padding:3px 6px;font-size:11px}.brand-logo{height:32px}}
   </style>
 </head>
 <body>
@@ -108,7 +108,7 @@
           <input id="scheduleDateInput" class="schedule-date-input" type="date" aria-label="Выберите дату расписания" data-i18n-aria-label="home.scheduleDateAria">
         </div>
         <p id="scheduleDay" class="schedule-day"></p>
-        <button id="scanButton" class="button button-primary scan-button" type="button" data-i18n="home.scan">Сканировать</button>
+        <button id="scanButton" class="button button-primary scan-button" type="button"><span id="scanButtonSpinner" class="button-spinner" aria-hidden="true" hidden></span><span id="scanButtonLabel" data-i18n="home.scan">Сканировать</span><span id="scanCountdown" class="scan-countdown" aria-hidden="true" hidden></span></button>
         <p id="scanNotice" class="notice" role="status" aria-live="polite"></p>
         <ol id="lessonList" class="lesson-list" aria-label="Уроки на выбранную дату" data-i18n-aria-label="home.lessonListAria"></ol>
         <p id="scheduleEmpty" class="schedule-empty" hidden data-i18n="home.noLessons">Уроки на эту дату не указаны.</p>
@@ -263,6 +263,9 @@
       const chooseClassButton = document.getElementById('chooseClassButton');
       const scanNotice = document.getElementById('scanNotice');
       const scanButton = document.getElementById('scanButton');
+      const scanButtonSpinner = document.getElementById('scanButtonSpinner');
+      const scanButtonLabel = document.getElementById('scanButtonLabel');
+      const scanCountdown = document.getElementById('scanCountdown');
       const scheduleDateInput = document.getElementById('scheduleDateInput');
       const scheduleDay = document.getElementById('scheduleDay');
       const lessonList = document.getElementById('lessonList');
@@ -335,6 +338,8 @@
       let classSchedule = null;
       let currentLessons = [];
       let scheduleScanRunning = false;
+      let scanCountdownTimer = null;
+      let scanCountdownValue = 0;
       let lastScheduleScanTags = null;
       let liveTagScanTags = null;
       let currentLocale = 'ru';
@@ -363,6 +368,7 @@
           'home.allItemsPresent': 'Все предметы на месте!',
           'home.scan': 'Сканировать',
           'home.scanning': 'Сканирование…',
+          'home.scanCountdown': '{seconds} с',
           'settings.backHomeAria': 'Назад на главную',
           'settings.backHomeTitle': 'На главную',
           'settings.sectionsAria': 'Разделы настроек',
@@ -526,6 +532,7 @@
           'home.allItemsPresent': 'All items are here!',
           'home.scan': 'Scan',
           'home.scanning': 'Scanning…',
+          'home.scanCountdown': '{seconds} s',
           'settings.backHomeAria': 'Back to home',
           'settings.backHomeTitle': 'Home',
           'settings.sectionsAria': 'Settings sections',
@@ -752,9 +759,13 @@
           deviceClassMessage.textContent = t('class.saving');
         }
         if (scheduleScanRunning) {
-          scanButton.innerHTML = '<span class="button-spinner" aria-hidden="true"></span>' + t('home.scanning');
+          scanButtonSpinner.hidden = false;
+          scanButtonLabel.textContent = t('home.scanning');
+          if (!scanCountdown.hidden) renderScanCountdown();
         } else {
-          scanButton.textContent = t('home.scan');
+          scanButtonSpinner.hidden = true;
+          scanButtonLabel.textContent = t('home.scan');
+          stopScanCountdown();
         }
         profileMessage.textContent = '';
         wifiResetMessage.textContent = '';
@@ -1004,12 +1015,44 @@
         return year + '-' + month + '-' + day;
       }
 
+      function renderScanCountdown() {
+        scanCountdown.textContent = t('home.scanCountdown', { seconds: scanCountdownValue });
+      }
+
+      function stopScanCountdown() {
+        if (scanCountdownTimer) {
+          clearInterval(scanCountdownTimer);
+          scanCountdownTimer = null;
+        }
+        scanCountdownValue = 0;
+        scanCountdown.hidden = true;
+        scanCountdown.textContent = '';
+      }
+
+      function startScanCountdown() {
+        stopScanCountdown();
+        scanCountdownValue = 5;
+        scanCountdown.hidden = false;
+        renderScanCountdown();
+        scanCountdownTimer = setInterval(() => {
+          if (!scanCountdownTimer) return;
+          scanCountdownValue = Math.max(0, scanCountdownValue - 1);
+          renderScanCountdown();
+          if (scanCountdownValue === 0) {
+            clearInterval(scanCountdownTimer);
+            scanCountdownTimer = null;
+          }
+        }, 1000);
+      }
+
       function resetScheduleScanControls() {
         scheduleScanRunning = false;
         scheduleDateInput.disabled = false;
         scanButton.disabled = false;
         scanButton.removeAttribute('aria-busy');
-        scanButton.textContent = t('home.scan');
+        scanButtonSpinner.hidden = true;
+        scanButtonLabel.textContent = t('home.scan');
+        stopScanCountdown();
       }
 
       function renderSelectedSchedule() {
@@ -1185,7 +1228,9 @@
         scheduleScanRunning = true;
         scanButton.disabled = true;
         scanButton.setAttribute('aria-busy', 'true');
-        scanButton.innerHTML = '<span class="button-spinner" aria-hidden="true"></span>' + t('home.scanning');
+        scanButtonSpinner.hidden = false;
+        scanButtonLabel.textContent = t('home.scanning');
+        startScanCountdown();
         scheduleDateInput.disabled = true;
         scanSuccess.hidden = true;
         extraItems.hidden = true;
