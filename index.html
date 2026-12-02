@@ -55,7 +55,7 @@
     .scan-button{position:relative;width:100%;min-height:54px;margin-bottom:14px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}.button-spinner{width:17px;height:17px;flex:none;border:2px solid var(--spinner-track);border-top-color:var(--spinner-head);border-radius:50%;animation:scan-spin .7s linear infinite}@keyframes scan-spin{to{transform:rotate(360deg)}}.scan-countdown{position:absolute;right:14px;top:50%;transform:translateY(-50%);min-width:42px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;font-weight:750;line-height:1.2;letter-spacing:.02em;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}.notice{min-height:24px;margin:14px 2px 12px;color:var(--muted);font-size:14px}.notice:empty{min-height:0;margin:0}
     .notice[data-kind="error"]{color:var(--danger)}.notice[data-kind="success"]{color:var(--success-strong)}.hint{margin:24px 4px 0;color:var(--muted);font-size:13px}
     .profile-card{max-width:560px;margin-inline:auto}
-    .settings-section{margin-top:24px}.settings-section .field-label{margin-top:0}.device-name-field{font-family:inherit;letter-spacing:0}.profile-message.device-name-message{color:var(--muted)}.device-name-message[data-kind="error"]{color:var(--danger)}.device-name-message[data-kind="success"]{color:var(--success-strong)}.profile-message.scan-duration-message{color:var(--muted)}.scan-duration-message[data-kind="error"]{color:var(--danger)}.scan-duration-message[data-kind="success"]{color:var(--success-strong)}
+    .settings-section{margin-top:24px}.settings-section .field-label{margin-top:0}.settings-subsection{margin-top:20px}.device-name-field{font-family:inherit;letter-spacing:0}.profile-message.device-name-message{color:var(--muted)}.device-name-message[data-kind="error"]{color:var(--danger)}.device-name-message[data-kind="success"]{color:var(--success-strong)}.profile-message.scan-duration-message{color:var(--muted)}.scan-duration-message[data-kind="error"]{color:var(--danger)}.scan-duration-message[data-kind="success"]{color:var(--success-strong)}
     .settings-nav{display:flex;align-items:center;gap:8px;margin:0 0 24px}.settings-back{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--surface-muted);color:var(--ink-muted);display:grid;place-items:center;transition:background .15s,transform .15s}.settings-back:hover{background:var(--surface-muted-hover)}.settings-back:active{transform:scale(.98)}.settings-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .settings-tabs{display:flex;gap:6px;padding:5px;margin:0;border-radius:14px;background:var(--surface-muted);flex:1;min-width:0}.settings-tab{flex:1;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:650}.settings-tab[aria-selected="true"]{background:var(--tab-active-bg);color:var(--ink);box-shadow:0 2px 8px var(--tab-active-shadow)}.settings-tab:focus-visible,.settings-back:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
     .mapping-form{margin-top:8px;padding:16px 16px 16px 20px;border:1px solid var(--blue-soft-border);border-left:3px solid var(--blue);border-radius:14px;background:var(--blue-soft)}.mapping-title{margin:0 0 4px;font-size:15px;font-weight:700}.mapping-hint{margin:0;color:var(--muted);font-size:14px}.mapping-form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.tag-scan-message{min-height:22px;margin:12px 0 0;color:var(--muted);font-size:14px}.tag-scan-message[data-kind="error"]{color:var(--danger)}.tag-scan-candidate{margin-top:16px;padding:14px;border:1px solid var(--success-border);border-radius:12px;background:var(--success-bg)}.tag-scan-candidate strong{display:block;margin-bottom:8px}.tag-scan-candidate code{font:600 14px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
@@ -165,18 +165,14 @@
           <label class="field-label" for="deviceNameInput" data-i18n="settings.deviceNameLabel">Имя устройства</label>
           <input id="deviceNameInput" class="field device-name-field" name="deviceName" type="text" autocomplete="off" placeholder="ScanBox" maxlength="40" readonly>
           <p id="deviceNameMessage" class="profile-message device-name-message" role="status" aria-live="polite">Подключите устройство, чтобы изменить имя.</p>
-          <div class="profile-actions">
-            <button id="saveDeviceNameButton" class="button button-primary" type="button" disabled data-i18n="settings.saveName">Сохранить имя</button>
+          <div class="settings-subsection">
+            <label class="field-label" for="scanDurationSelect" data-i18n="settings.scanDurationLabel">Длительность сканирования</label>
+            <select id="scanDurationSelect" class="field class-select" aria-describedby="scanDurationHelp scanDurationMessage" disabled></select>
+            <p id="scanDurationHelp" class="field-help" data-i18n="settings.scanDurationHelp">От 3 до 20 секунд.</p>
+            <p id="scanDurationMessage" class="profile-message scan-duration-message" role="status" aria-live="polite">Подключите устройство, чтобы изменить длительность.</p>
           </div>
-        </section>
-        <section class="settings-section" aria-labelledby="scanSettingsTitle">
-          <p id="scanSettingsTitle" class="eyebrow" data-i18n="settings.scanEyebrow">Сканирование</p>
-          <label class="field-label" for="scanDurationSelect" data-i18n="settings.scanDurationLabel">Длительность сканирования</label>
-          <select id="scanDurationSelect" class="field class-select" aria-describedby="scanDurationHelp scanDurationMessage" disabled></select>
-          <p id="scanDurationHelp" class="field-help" data-i18n="settings.scanDurationHelp">От 3 до 20 секунд.</p>
-          <p id="scanDurationMessage" class="profile-message scan-duration-message" role="status" aria-live="polite">Подключите устройство, чтобы изменить длительность.</p>
           <div class="profile-actions">
-            <button id="saveScanDurationButton" class="button button-primary" type="button" disabled data-i18n="settings.saveScanDuration">Сохранить длительность</button>
+            <button id="saveGeneralSettingsButton" class="button button-primary" type="button" disabled data-i18n="common.save">Сохранить</button>
           </div>
         </section>
         <div class="profile-actions">
@@ -318,10 +314,9 @@
       const deviceNameLabel = document.getElementById('deviceName');
       const deviceNameInput = document.getElementById('deviceNameInput');
       const deviceNameMessage = document.getElementById('deviceNameMessage');
-      const saveDeviceNameButton = document.getElementById('saveDeviceNameButton');
       const scanDurationSelect = document.getElementById('scanDurationSelect');
       const scanDurationMessage = document.getElementById('scanDurationMessage');
-      const saveScanDurationButton = document.getElementById('saveScanDurationButton');
+      const saveGeneralSettingsButton = document.getElementById('saveGeneralSettingsButton');
       const subjectsList = document.getElementById('subjectsList');
       const subjectsEmpty = document.getElementById('subjectsEmpty');
       const addMappingPanel = document.getElementById('addMappingPanel');
@@ -403,12 +398,9 @@
           'settings.deleteProfile': 'Удалить профиль',
           'settings.generalEyebrow': 'Общие настройки',
           'settings.deviceNameLabel': 'Имя устройства',
-          'settings.saveName': 'Сохранить имя',
-          'settings.scanEyebrow': 'Сканирование',
           'settings.scanDurationLabel': 'Длительность сканирования',
           'settings.scanDurationHelp': 'От 3 до 20 секунд.',
           'settings.scanDurationOption': '{seconds} с',
-          'settings.saveScanDuration': 'Сохранить длительность',
           'settings.scanDurationOffline': 'Подключите устройство, чтобы изменить длительность.',
           'settings.scanDurationSaving': 'Сохраняем длительность в памяти устройства…',
           'settings.scanDurationQueued': 'Команда отправлена. Ждём подтверждения от устройства…',
@@ -582,12 +574,9 @@
           'settings.deleteProfile': 'Delete profile',
           'settings.generalEyebrow': 'General settings',
           'settings.deviceNameLabel': 'Device name',
-          'settings.saveName': 'Save name',
-          'settings.scanEyebrow': 'Scanning',
           'settings.scanDurationLabel': 'Scan duration',
           'settings.scanDurationHelp': 'From 3 to 20 seconds.',
           'settings.scanDurationOption': '{seconds} s',
-          'settings.saveScanDuration': 'Save duration',
           'settings.scanDurationOffline': 'Connect the device to change the duration.',
           'settings.scanDurationSaving': 'Saving the duration to the device…',
           'settings.scanDurationQueued': 'Command sent. Waiting for the device to confirm…',
@@ -961,10 +950,17 @@
         deviceNameLabel.textContent = deviceNameValue || 'ScanBox';
       }
 
+      function updateGeneralSettingsSaveButton() {
+        const nameChanged = deviceNameInput.value.trim() !== deviceNameValue;
+        const durationChanged = Number(scanDurationSelect.value) !== scanDurationSeconds;
+        saveGeneralSettingsButton.disabled = !deviceOnline
+          || deviceNamePending
+          || scanDurationPending
+          || (!nameChanged && !durationChanged);
+      }
+
       function updateDeviceNameVisibility() {
         deviceNameInput.readOnly = !deviceOnline || deviceNamePending;
-        saveDeviceNameButton.disabled = !deviceOnline || deviceNamePending
-          || deviceNameInput.value.trim() === deviceNameValue;
         if (!deviceOnline) {
           deviceNameMessage.dataset.kind = '';
           deviceNameMessage.textContent = t('deviceName.offline');
@@ -972,6 +968,7 @@
           deviceNameMessage.dataset.kind = '';
           deviceNameMessage.textContent = '';
         }
+        updateGeneralSettingsSaveButton();
       }
 
       function requestDeviceNameChange() {
@@ -1034,8 +1031,6 @@
 
       function updateScanDurationVisibility() {
         scanDurationSelect.disabled = !deviceOnline || scanDurationPending;
-        saveScanDurationButton.disabled = !deviceOnline || scanDurationPending
-          || Number(scanDurationSelect.value) === scanDurationSeconds;
         if (!deviceOnline) {
           scanDurationMessage.dataset.kind = '';
           scanDurationMessage.textContent = t('settings.scanDurationOffline');
@@ -1043,6 +1038,7 @@
           scanDurationMessage.dataset.kind = '';
           scanDurationMessage.textContent = '';
         }
+        updateGeneralSettingsSaveButton();
       }
 
       function requestScanDurationChange() {
@@ -1074,6 +1070,27 @@
           scanDurationMessage.dataset.kind = 'error';
           scanDurationMessage.textContent = t('settings.scanDurationSendFailed');
         }
+      }
+
+      function requestGeneralSettingsChange() {
+        const name = deviceNameInput.value.trim();
+        const seconds = Number(scanDurationSelect.value);
+        const nameChanged = name !== deviceNameValue;
+        const durationChanged = seconds !== scanDurationSeconds;
+        if (!nameChanged && !durationChanged) return;
+        if (!deviceOnline || !activeSocket || activeSocket.readyState !== WebSocket.OPEN) {
+          if (nameChanged) {
+            deviceNameMessage.dataset.kind = 'error';
+            deviceNameMessage.textContent = t('deviceName.notOnline');
+          }
+          if (durationChanged) {
+            scanDurationMessage.dataset.kind = 'error';
+            scanDurationMessage.textContent = t('settings.scanDurationNotOnline');
+          }
+          return;
+        }
+        if (nameChanged) requestDeviceNameChange();
+        if (durationChanged) requestScanDurationChange();
       }
 
       function handleScanDuration(message) {
@@ -1902,15 +1919,14 @@
       deviceNameInput.addEventListener('keydown', (event) => {
         if (event.key !== 'Enter') return;
         event.preventDefault();
-        requestDeviceNameChange();
+        requestGeneralSettingsChange();
       });
-      saveDeviceNameButton.addEventListener('click', requestDeviceNameChange);
       scanDurationSelect.addEventListener('change', () => {
         scanDurationMessage.dataset.kind = '';
         scanDurationMessage.textContent = '';
         updateScanDurationVisibility();
       });
-      saveScanDurationButton.addEventListener('click', requestScanDurationChange);
+      saveGeneralSettingsButton.addEventListener('click', requestGeneralSettingsChange);
 
       profileButton.addEventListener('click', showProfile);
       brandLink.addEventListener('click', (event) => {
