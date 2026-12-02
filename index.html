@@ -244,6 +244,8 @@
       const MAC_KEY = 'scanbox.deviceMac';
       const TOKEN_KEY = 'scanbox.devicePairingToken';
       const API_WS_URL = 'wss://api.scanbox.tech/ws';
+      // Must match the scan duration configured in the device firmware.
+      const SCAN_DURATION_SECONDS = 5;
       const homeView = document.getElementById('homeView');
       const profileView = document.getElementById('profileView');
       const profileButton = document.getElementById('profileButton');
@@ -458,7 +460,7 @@
           'schedule.noConnection': 'Нет соединения с API или устройством.',
           'schedule.scanningNotice': 'Сканирование идёт. Найденные метки появляются сразу…',
           'schedule.sendCommandFailed': 'Не удалось отправить команду сканирования.',
-          'schedule.deviceScanning': 'Устройство сканирует RFID-метки (до 5 секунд). Найденные метки появляются сразу…',
+          'schedule.deviceScanning': 'Устройство сканирует RFID-метки (до {seconds} с). Найденные метки появляются сразу…',
           'schedule.deviceOfflineApi': 'Устройство сейчас не подключено к API.',
           'schedule.scanQueued': 'Запрос передан устройству, ждём подтверждения…',
           'schedule.scanReceived': 'Устройство получило запрос. Пока прошивка только записывает его в лог.',
@@ -622,7 +624,7 @@
           'schedule.noConnection': 'No connection to the API or the device.',
           'schedule.scanningNotice': 'Scanning. Found tags appear immediately…',
           'schedule.sendCommandFailed': 'Could not send the scan command.',
-          'schedule.deviceScanning': 'The device is scanning RFID tags (up to 5 seconds). Found tags appear immediately…',
+          'schedule.deviceScanning': 'The device is scanning RFID tags (up to {seconds} s). Found tags appear immediately…',
           'schedule.deviceOfflineApi': 'The device is not connected to the API right now.',
           'schedule.scanQueued': 'Request sent to the device, waiting for confirmation…',
           'schedule.scanReceived': 'The device received the request. The firmware currently only logs it.',
@@ -1031,7 +1033,7 @@
 
       function startScanCountdown() {
         stopScanCountdown();
-        scanCountdownValue = 5;
+        scanCountdownValue = SCAN_DURATION_SECONDS;
         scanCountdown.hidden = false;
         renderScanCountdown();
         scanCountdownTimer = setInterval(() => {
@@ -1566,7 +1568,7 @@
             classSchedule = message.schedule || null;
             renderSelectedSchedule();
           } else if (message.type === 'scheduleScanQueued') {
-            scanNotice.textContent = t('schedule.deviceScanning');
+            scanNotice.textContent = t('schedule.deviceScanning', { seconds: SCAN_DURATION_SECONDS });
           } else if (message.type === 'scheduleScanTag') {
             handleScheduleScanTag(message);
           } else if (message.type === 'scheduleScanResult') {
