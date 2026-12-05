@@ -245,7 +245,7 @@
   <dialog id="tagUnbindDialog" class="confirm-dialog" aria-labelledby="tagUnbindDialogTitle" aria-describedby="tagUnbindDialogDescription">
     <div class="confirm-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V4h9l8.6 8.6a2 2 0 0 1 0 2.8Z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle><path d="m9.5 13.5 5-5M9.5 8.5l5 5"></path></svg></div>
     <h2 id="tagUnbindDialogTitle" data-i18n="dialog.unbind.title">Отвязать метку?</h2>
-    <p id="tagUnbindDialogDescription"><span data-i18n="dialog.unbind.beforeTag">Метка</span> <code id="tagUnbindTagValue"></code> <span data-i18n="dialog.unbind.afterTag">будет удалена из памяти устройства. Привязка к предмету</span> <strong id="tagUnbindSubjectName"></strong> <span data-i18n="dialog.unbind.afterSubject">будет снята, предмет останется в списке — метку можно будет привязать заново.</span></p>
+    <p id="tagUnbindDialogDescription"><span data-i18n="dialog.unbind.beforeTag">Метка</span> <code id="tagUnbindTagValue"></code> <span data-i18n="dialog.unbind.afterTag">будет удалена из профиля устройства. Привязка к предмету</span> <strong id="tagUnbindSubjectName"></strong> <span data-i18n="dialog.unbind.afterSubject">будет снята, предмет останется в списке — метку можно будет привязать заново.</span></p>
     <div class="confirm-actions">
       <button id="cancelTagUnbindButton" class="button button-secondary" type="button" data-i18n="common.cancel">Отмена</button>
       <button id="confirmTagUnbindButton" class="button button-danger" type="button" data-i18n="dialog.unbind.confirm">Да, отвязать</button>
@@ -257,7 +257,7 @@
       const TOKEN_KEY = 'scanbox.devicePairingToken';
       const API_WS_URL = 'wss://api.scanbox.tech/ws';
       const WIFI_SETUP_URL = 'http://192.168.4.1';
-      // The real value is stored on the device; this is only the fallback.
+      // The real value is stored in the database; this is only the fallback.
       const DEFAULT_SCAN_DURATION_SECONDS = 5;
       const MIN_SCAN_DURATION_SECONDS = 3;
       const MAX_SCAN_DURATION_SECONDS = 20;
@@ -412,11 +412,11 @@
           'settings.scanDurationHelp': 'От 3 до 20 секунд.',
           'settings.scanDurationOption': '{seconds} с',
           'settings.scanDurationOffline': 'Подключите устройство, чтобы изменить длительность.',
-          'settings.scanDurationSaving': 'Сохраняем длительность в памяти устройства…',
-          'settings.scanDurationQueued': 'Команда отправлена. Ждём подтверждения от устройства…',
+          'settings.scanDurationSaving': 'Сохраняем длительность сканирования…',
+          'settings.scanDurationQueued': 'Сохраняем изменения…',
           'settings.scanDurationSaved': 'Длительность сканирования сохранена.',
-          'settings.scanDurationSendFailed': 'Не удалось отправить длительность устройству.',
-          'settings.scanDurationSaveFailed': 'Не удалось сохранить длительность на устройстве.',
+          'settings.scanDurationSendFailed': 'Не удалось отправить длительность сканирования.',
+          'settings.scanDurationSaveFailed': 'Не удалось сохранить длительность сканирования.',
           'settings.scanDurationDeviceDisconnected': 'Устройство отключилось. Изменение длительности не подтверждено.',
           'settings.scanDurationConnectionLost': 'Связь потеряна. Изменение длительности не подтверждено.',
           'settings.scanDurationNotOnline': 'Устройство не в сети. Длительность не изменена.',
@@ -443,7 +443,7 @@
           'dialog.wifi.confirm': 'Сбросить Wi-Fi',
           'dialog.unbind.title': 'Отвязать метку?',
           'dialog.unbind.beforeTag': 'Метка',
-          'dialog.unbind.afterTag': 'будет удалена из памяти устройства. Привязка к предмету',
+          'dialog.unbind.afterTag': 'будет удалена из профиля устройства. Привязка к предмету',
           'dialog.unbind.afterSubject': 'будет снята, предмет останется в списке — метку можно будет привязать заново.',
           'dialog.unbind.confirm': 'Да, отвязать',
           'deviceState.noMac': 'MAC-адрес не добавлен',
@@ -456,25 +456,25 @@
           'deviceState.connectionLost': 'Связь потеряна, повторное подключение…',
           'deviceName.offline': 'Подключите устройство, чтобы изменить имя.',
           'deviceName.notOnline': 'Устройство не в сети. Имя не изменено.',
-          'deviceName.saving': 'Сохраняем имя в памяти устройства…',
-          'deviceName.sendFailed': 'Не удалось отправить имя устройству.',
-          'deviceName.saved': 'Имя устройства сохранено в памяти устройства.',
+          'deviceName.saving': 'Сохраняем имя устройства…',
+          'deviceName.sendFailed': 'Не удалось отправить имя устройства.',
+          'deviceName.saved': 'Имя устройства сохранено.',
           'deviceName.cleared': 'Имя устройства сброшено.',
-          'deviceName.queued': 'Команда отправлена. Ждём подтверждения от устройства…',
-          'deviceName.saveFailed': 'Не удалось сохранить имя на устройстве.',
+          'deviceName.queued': 'Сохраняем изменения…',
+          'deviceName.saveFailed': 'Не удалось сохранить имя устройства.',
           'deviceName.deviceDisconnected': 'Устройство отключилось. Изменение имени не подтверждено.',
           'deviceName.connectionLost': 'Связь потеряна. Изменение имени не подтверждено.',
           'class.offlineChange': 'Устройство не в сети. Подключитесь, чтобы изменить класс.',
           'class.connectToChoose': 'Подключите устройство, чтобы выбрать класс.',
           'class.chooseToLoad': 'Выберите класс, чтобы загрузить его расписание.',
           'class.notOnlineNotChanged': 'Устройство не в сети. Класс не изменён.',
-          'class.saving': 'Сохраняем класс в памяти устройства…',
-          'class.sendFailed': 'Не удалось отправить класс устройству.',
-          'class.saved': 'Класс сохранён в памяти устройства.',
-          'class.cleared': 'Класс удалён из настроек устройства.',
-          'class.deviceDisconnected': 'Устройство отключилось. Изменение класса не подтверждено.',
-          'class.queued': 'Команда отправлена. Ждём подтверждения от устройства…',
-          'class.saveFailed': 'Не удалось сохранить класс на устройстве.',
+          'class.saving': 'Сохраняем класс…',
+          'class.sendFailed': 'Не удалось сохранить класс.',
+          'class.saved': 'Класс сохранён.',
+          'class.cleared': 'Класс удалён.',
+          'class.deviceDisconnected': 'Изменение класса не подтверждено.',
+          'class.queued': 'Сохраняем изменения…',
+          'class.saveFailed': 'Не удалось сохранить класс.',
           'schedule.chooseDate': 'Выберите дату расписания.',
           'schedule.loading': 'Загружаем расписание класса…',
           'schedule.noLessons': 'Уроки на эту дату не указаны.',
@@ -511,26 +511,26 @@
           'tag.sendCommandFailed': 'Не удалось отправить команду сканирования.',
           'tag.detectedOne': 'Обнаружена метка · {tag}. Сканирование продолжается…',
           'tag.detectedMany': 'Обнаружено несколько меток. Уберите лишние, сканирование продолжается…',
-          'tag.checkConfirm': 'Проверьте метку и подтвердите сохранение на устройстве.',
+          'tag.checkConfirm': 'Проверьте метку и подтвердите привязку.',
           'tag.multipleRetry': 'Обнаружено несколько меток. Уберите лишние и нажмите «Сканировать метку» ещё раз.',
           'tag.notDetected': 'Метка не обнаружена. Поднесите одну метку и повторите сканирование.',
-          'tag.noConnectionRetry': 'Нет соединения с устройством. Повторите сканирование.',
-          'tag.confirmSending': 'Отправляем подтверждение на устройство…',
+          'tag.noConnectionRetry': 'Нет соединения с API. Повторите сканирование.',
+          'tag.confirmSending': 'Сохраняем привязку…',
           'tag.deviceScanning': 'Устройство сканирует метку. Обнаруженная метка появится сразу…',
-          'tag.confirmQueued': 'Устройство сохраняет привязку…',
+          'tag.confirmQueued': 'Сохраняем привязку…',
           'tag.alreadyBoundSubject': 'Эта метка уже привязана к предмету «{subject}».',
           'tag.alreadyBoundOther': 'Эта метка уже привязана к другому предмету.',
-          'tag.confirmFailed': 'Устройство не подтвердило привязку. Повторите сканирование.',
+          'tag.confirmFailed': 'Не удалось сохранить привязку. Повторите сканирование.',
           'tag.deviceOffline': 'Устройство не в сети. Попробуйте позже.',
-          'subjects.loaded': 'Предметы загружены. Ожидаем привязки с устройства…',
-          'subjects.waiting': 'Ожидаем данные устройства…',
-          'subjects.noDeviceConnection': 'Нет связи с устройством. Отвязка не отправлена.',
-          'subjects.commandSending': 'Отправляем команду на устройство…',
-          'subjects.commandSendFailed': 'Не удалось отправить команду. Метка восстановлена в списке.',
+          'subjects.loaded': 'Предметы и привязки загружены.',
+          'subjects.waiting': 'Ожидаем данные профиля…',
+          'subjects.noDeviceConnection': 'Нет соединения с API. Отвязка не отправлена.',
+          'subjects.commandSending': 'Сохраняем изменения…',
+          'subjects.commandSendFailed': 'Не удалось сохранить изменения. Метка восстановлена в списке.',
           'subjects.unbound': 'Метка отвязана от предмета.',
-          'subjects.notUnbound': 'Устройство не отвязало метку.',
-          'subjects.unbindQueued': 'Команда отвязки передана устройству…',
-          'subjects.tagSaved': 'Метка сохранена в памяти устройства.',
+          'subjects.notUnbound': 'Не удалось отвязать метку.',
+          'subjects.unbindQueued': 'Удаляем привязку…',
+          'subjects.tagSaved': 'Метка сохранена.',
           'wifi.deviceDisconnected': 'Устройство отключилось от Wi-Fi. Подключитесь к сети ScanBox-Setup и откройте http://192.168.4.1.',
           'wifi.queued': 'Команда отправлена. Ожидаем включения точки настройки…',
           'wifi.reset': 'Wi-Fi сброшен. Подключитесь к сети ScanBox-Setup и откройте http://192.168.4.1.',
@@ -590,11 +590,11 @@
           'settings.scanDurationHelp': 'From 3 to 20 seconds.',
           'settings.scanDurationOption': '{seconds} s',
           'settings.scanDurationOffline': 'Connect the device to change the duration.',
-          'settings.scanDurationSaving': 'Saving the duration to the device…',
-          'settings.scanDurationQueued': 'Command sent. Waiting for the device to confirm…',
+          'settings.scanDurationSaving': 'Saving the scan duration…',
+          'settings.scanDurationQueued': 'Saving changes…',
           'settings.scanDurationSaved': 'Scan duration saved.',
-          'settings.scanDurationSendFailed': 'Could not send the duration to the device.',
-          'settings.scanDurationSaveFailed': 'Could not save the duration on the device.',
+          'settings.scanDurationSendFailed': 'Could not send the scan duration.',
+          'settings.scanDurationSaveFailed': 'Could not save the scan duration.',
           'settings.scanDurationDeviceDisconnected': 'The device disconnected. The duration change was not confirmed.',
           'settings.scanDurationConnectionLost': 'Connection lost. The duration change was not confirmed.',
           'settings.scanDurationNotOnline': 'The device is offline. The duration was not changed.',
@@ -621,7 +621,7 @@
           'dialog.wifi.confirm': 'Reset Wi-Fi',
           'dialog.unbind.title': 'Unbind tag?',
           'dialog.unbind.beforeTag': 'Tag',
-          'dialog.unbind.afterTag': 'will be removed from device memory. The binding to subject',
+          'dialog.unbind.afterTag': 'will be removed from the device profile. The binding to subject',
           'dialog.unbind.afterSubject': 'will be cleared; the subject stays in the list, and the tag can be bound again.',
           'dialog.unbind.confirm': 'Yes, unbind',
           'deviceState.noMac': 'MAC address not added',
@@ -634,25 +634,25 @@
           'deviceState.connectionLost': 'Connection lost, reconnecting…',
           'deviceName.offline': 'Connect the device to change its name.',
           'deviceName.notOnline': 'The device is offline. Name not changed.',
-          'deviceName.saving': 'Saving the name on the device…',
-          'deviceName.sendFailed': 'Could not send the name to the device.',
-          'deviceName.saved': 'Device name saved on the device.',
+          'deviceName.saving': 'Saving the device name…',
+          'deviceName.sendFailed': 'Could not send the device name.',
+          'deviceName.saved': 'Device name saved.',
           'deviceName.cleared': 'Device name reset.',
-          'deviceName.queued': 'Command sent. Waiting for device confirmation…',
-          'deviceName.saveFailed': 'Could not save the name on the device.',
+          'deviceName.queued': 'Saving changes…',
+          'deviceName.saveFailed': 'Could not save the device name.',
           'deviceName.deviceDisconnected': 'The device disconnected. The name change was not confirmed.',
           'deviceName.connectionLost': 'Connection lost. The name change was not confirmed.',
           'class.offlineChange': 'The device is offline. Connect it to change the class.',
           'class.connectToChoose': 'Connect the device to choose a class.',
           'class.chooseToLoad': 'Choose a class to load its schedule.',
           'class.notOnlineNotChanged': 'The device is offline. Class not changed.',
-          'class.saving': 'Saving the class on the device…',
-          'class.sendFailed': 'Could not send the class to the device.',
-          'class.saved': 'Class saved on the device.',
-          'class.cleared': 'Class removed from device settings.',
-          'class.deviceDisconnected': 'The device disconnected. The class change was not confirmed.',
-          'class.queued': 'Command sent. Waiting for device confirmation…',
-          'class.saveFailed': 'Could not save the class on the device.',
+          'class.saving': 'Saving the class…',
+          'class.sendFailed': 'Could not save the class.',
+          'class.saved': 'Class saved.',
+          'class.cleared': 'Class removed.',
+          'class.deviceDisconnected': 'The class change was not confirmed.',
+          'class.queued': 'Saving changes…',
+          'class.saveFailed': 'Could not save the class.',
           'schedule.chooseDate': 'Choose a schedule date.',
           'schedule.loading': 'Loading the class schedule…',
           'schedule.noLessons': 'No lessons for this date.',
@@ -689,26 +689,26 @@
           'tag.sendCommandFailed': 'Could not send the scan command.',
           'tag.detectedOne': 'Tag detected · {tag}. Scanning continues…',
           'tag.detectedMany': 'Multiple tags detected. Remove the extra ones; scanning continues…',
-          'tag.checkConfirm': 'Check the tag and confirm saving on the device.',
+          'tag.checkConfirm': 'Check the tag and confirm the binding.',
           'tag.multipleRetry': 'Multiple tags detected. Remove the extra ones and press “Scan tag” again.',
           'tag.notDetected': 'Tag not detected. Present one tag and scan again.',
-          'tag.noConnectionRetry': 'No connection to the device. Scan again.',
-          'tag.confirmSending': 'Sending confirmation to the device…',
+          'tag.noConnectionRetry': 'No connection to the API. Scan again.',
+          'tag.confirmSending': 'Saving the binding…',
           'tag.deviceScanning': 'The device is scanning a tag. The found tag will appear immediately…',
-          'tag.confirmQueued': 'The device is saving the binding…',
+          'tag.confirmQueued': 'Saving the binding…',
           'tag.alreadyBoundSubject': 'This tag is already bound to subject “{subject}”.',
           'tag.alreadyBoundOther': 'This tag is already bound to another subject.',
-          'tag.confirmFailed': 'The device did not confirm the binding. Scan again.',
+          'tag.confirmFailed': 'Could not save the binding. Scan again.',
           'tag.deviceOffline': 'The device is offline. Try again later.',
-          'subjects.loaded': 'Subjects loaded. Waiting for bindings from the device…',
-          'subjects.waiting': 'Waiting for device data…',
-          'subjects.noDeviceConnection': 'No connection to the device. Unbind not sent.',
-          'subjects.commandSending': 'Sending command to the device…',
-          'subjects.commandSendFailed': 'Could not send the command. The tag was restored in the list.',
+          'subjects.loaded': 'Subjects and bindings loaded.',
+          'subjects.waiting': 'Waiting for profile data…',
+          'subjects.noDeviceConnection': 'No connection to the API. Unbind not sent.',
+          'subjects.commandSending': 'Saving changes…',
+          'subjects.commandSendFailed': 'Could not save changes. The tag was restored in the list.',
           'subjects.unbound': 'Tag unbound from the subject.',
-          'subjects.notUnbound': 'The device did not unbind the tag.',
-          'subjects.unbindQueued': 'Unbind command sent to the device…',
-          'subjects.tagSaved': 'Tag saved on the device.',
+          'subjects.notUnbound': 'Could not unbind the tag.',
+          'subjects.unbindQueued': 'Removing the binding…',
+          'subjects.tagSaved': 'Tag saved.',
           'wifi.deviceDisconnected': 'The device disconnected from Wi-Fi. Connect to the ScanBox-Setup network and open http://192.168.4.1.',
           'wifi.queued': 'Command sent. Waiting for the setup access point…',
           'wifi.reset': 'Wi-Fi reset. Connect to the ScanBox-Setup network and open http://192.168.4.1.',
@@ -1711,26 +1711,6 @@
           try { message = JSON.parse(event.data); } catch { return; }
           if (message.type === 'deviceStatus') {
             setDeviceState(t(message.online ? 'deviceState.online' : 'deviceState.offline'), message.online === true);
-            if (!message.online && deviceClassPending) {
-              deviceClassPending = false;
-              updateDeviceClassVisibility();
-              deviceClassMessage.dataset.kind = 'error';
-              deviceClassMessage.textContent = t('class.deviceDisconnected');
-            }
-            if (!message.online && deviceNamePending) {
-              deviceNamePending = false;
-              deviceNameInput.value = deviceNameValue;
-              updateDeviceNameVisibility();
-              deviceNameMessage.dataset.kind = 'error';
-              deviceNameMessage.textContent = t('deviceName.deviceDisconnected');
-            }
-            if (!message.online && scanDurationPending) {
-              scanDurationPending = false;
-              scanDurationSelect.value = String(scanDurationSeconds);
-              updateScanDurationVisibility();
-              scanDurationMessage.dataset.kind = 'error';
-              scanDurationMessage.textContent = t('settings.scanDurationDeviceDisconnected');
-            }
             if (!message.online && wifiResetPending) {
               wifiResetPending = false;
               resetWifiButton.disabled = false;
@@ -1787,6 +1767,13 @@
             classSchedule = message.schedule || null;
             renderSelectedSchedule();
           } else if (message.type === 'scheduleScanQueued') {
+            if (Number.isInteger(message.seconds)
+                && message.seconds >= MIN_SCAN_DURATION_SECONDS
+                && message.seconds <= MAX_SCAN_DURATION_SECONDS
+                && message.seconds !== scanDurationSeconds) {
+              setScanDurationValue(message.seconds);
+              if (scheduleScanRunning) startScanCountdown();
+            }
             scanNotice.textContent = t('schedule.deviceScanning', { seconds: scanDurationSeconds });
           } else if (message.type === 'scheduleScanTag') {
             handleScheduleScanTag(message);
@@ -1863,13 +1850,6 @@
             liveTagScanTags = null;
             scanTagButton.disabled = false;
             setDeviceState(t('deviceState.offline'));
-            if (scanDurationPending) {
-              scanDurationPending = false;
-              scanDurationSelect.value = String(scanDurationSeconds);
-              updateScanDurationVisibility();
-              scanDurationMessage.dataset.kind = 'error';
-              scanDurationMessage.textContent = t('settings.scanDurationNotOnline');
-            }
             restorePendingMappingDeletes();
             scanNotice.dataset.kind = 'error';
             scanNotice.textContent = t('schedule.deviceOfflineApi');
